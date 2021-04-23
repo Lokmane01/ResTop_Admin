@@ -27,15 +27,15 @@ public class Option {
 
     }
 
-    public Option(String id, String name, int price, String imgName, String description) {
-        Id = id;
+    public Option(String name, int price, String imgName, String description) {
         Name = name;
         Price = price;
         ImgName = imgName;
         Description = description;
     }
 
-    public Option(String name, int price, String imgName, String description) {
+    public Option(String id, String name, int price, String imgName, String description) {
+        Id = id;
         Name = name;
         Price = price;
         ImgName = imgName;
@@ -83,22 +83,6 @@ public class Option {
     }
     public static void ReadOptions(String id,Options options) {
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All");
-        ref.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                ArrayList<Option> AllOptions = new ArrayList<>();
-                for (DataSnapshot ds:snapshot.getChildren()) {
-                    AllOptions.add(ds.getValue(Option.class));
-                }
-                options.isLoaded(AllOptions);
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
-        });
-        /*
         ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DataSnapshot> task) {
@@ -110,7 +94,6 @@ public class Option {
                 options.isLoaded(AllOptions);
             }
         });
-        */
     }
 
     public static void AddOption(String id,Option option){
