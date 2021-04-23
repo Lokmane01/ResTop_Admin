@@ -106,4 +106,9 @@ public class Option {
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(idOp);
         ref.setValue(option);
     }
+
+    public static void EditOption(String id,String idOp){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(idOp);
+        ref.removeValue();
+    }
 }

@@ -65,13 +65,28 @@ public class Category {
                     Option.ReadOptions(ds.getKey(), new Option.Options() {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {
-                            AllCategories.add(new Category(name,AllOptions));
+                            AllCategories.add(new Category(task.getResult().getKey().toString(),name,AllOptions));
                         }
                     });
                 }
                 categories.isLoaded(AllCategories);
             }
         });
+    }
+
+    public static void AddCategory(String name){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push().child("Name");
+        ref.setValue(name);
+    }
+
+    public static void EditCategory(String id,String name){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("Name");
+        ref.setValue(name);
+    }
+
+    public static void DeleteCategory(String id){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id);
+        ref.removeValue();
     }
 
 }
