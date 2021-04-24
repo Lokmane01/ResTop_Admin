@@ -11,6 +11,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Option.AddOption("-MYvIZsVci6v311_5TrG",new Option("Pizza 2",250,"img1.jpg","jhgjhgjh jhgjhgj"));
+
     }
 }
