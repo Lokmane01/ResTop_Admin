@@ -6,18 +6,25 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:orientation="horizontal"
-        android:paddingRight="16dp"
         android:paddingLeft="16dp">
         <TextView
             style="@style/VCategoryTitle"
             android:text="Pizza"/>
-        <androidx.appcompat.widget.Toolbar
+        <Toolbar
             android:id="@+id/toolbar"
-            android:layout_width="10dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/ic_baseline_more"
             android:fitsSystemWindows="true">
-
-        </androidx.appcompat.widget.Toolbar>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit name"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delete"/>
+        </Toolbar>
     </LinearLayout>
 
 </LinearLayout>
