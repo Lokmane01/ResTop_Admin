@@ -81,17 +81,22 @@ public class Option {
     public void setDescription(String description) {
         Description = description;
     }
-    public static void ReadOptions(String id,Options options) {
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All");
-        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DataSnapshot> task) {
 
-                ArrayList<Option> AllOptions = new ArrayList<>();
-                for (DataSnapshot ds:task.getResult().getChildren()) {
-                    AllOptions.add(ds.getValue(Option.class));
+    public static void ReadOptions(String id,Options options) {
+        ArrayList<Option> AllOptions = new ArrayList<>();
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All");
+        ref.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot ds:snapshot.getChildren()) {
+                    Option o=ds.getValue(Option.class);
+                    AllOptions.add(o);
                 }
                 options.isLoaded(AllOptions);
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
             }
         });
     }

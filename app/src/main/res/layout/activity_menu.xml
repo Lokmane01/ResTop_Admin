@@ -48,10 +48,9 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toBottomOf="@id/VAllCategories"
         app:layout_constraintBottom_toBottomOf="parent">
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/Menu"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"/>
+            android:layout_height="wrap_content"/>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

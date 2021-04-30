@@ -5,8 +5,10 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 
@@ -54,29 +56,35 @@ public class Category {
         AllOptions = allOptions;
     }
 
-    public static void ReadCategory(Categories categories){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu");
-        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+    public static void ReadCategories(final Categories categories) {
+        final ArrayList<Category> AllCategories = new ArrayList<>();
+
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("Menu");
+        ref.addValueEventListener(new ValueEventListener() {
             @Override
-            public void onComplete(@NonNull Task<DataSnapshot> task) {
-                ArrayList<Category> AllCategories=new ArrayList<>();
-                for(DataSnapshot ds:task.getResult().getChildren()){
-                    String name=task.getResult().child("Name").toString();
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    String name = snapshot.child("Name").toString();
                     Option.ReadOptions(ds.getKey(), new Option.Options() {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {
-                            AllCategories.add(new Category(task.getResult().getKey().toString(),name,AllOptions));
+                            AllCategories.add(new Category(ds.getKey(), name, AllOptions));
                         }
                     });
                 }
                 categories.isLoaded(AllCategories);
             }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
         });
     }
 
     public static void AddCategory(String name){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push().child("Name");
-        ref.setValue(name);
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push();
+        ref.child("Id").setValue(ref.getKey());
+        ref.child("Name").setValue(name);
     }
 
     public static void EditCategory(String id,String name){
