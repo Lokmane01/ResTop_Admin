@@ -30,9 +30,17 @@ public class Menu extends AppCompatActivity {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 adapter = new CustomAdapter(AllCategories);
-                //recyclerView.setAdapter(adapter);
 
-                Toast.makeText(Menu.this,"Loaded "+AllCategories.size(),Toast.LENGTH_LONG).show();
+                for (int i=0;i<AllCategories.size();i++){
+                    int finalI = i;
+                    Option.ReadOptions(AllCategories.get(i).getId(), new Option.Options() {
+                        @Override
+                        public void isLoaded(ArrayList<Option> AllOptions) {
+                            AllCategories.get(finalI).setAllOptions(AllOptions);
+                        }
+                    });
+                }
+                recyclerView.setAdapter(adapter);
 
             }
         });
@@ -45,7 +53,7 @@ public class Menu extends AppCompatActivity {
 
         public class ViewHolder extends RecyclerView.ViewHolder {
             private final TextView CategoryName;
-            private final LinearLayout CategoryOptions;
+            private final RecyclerView CategoryOptions;
 
             public ViewHolder(View view) {
                 super(view);

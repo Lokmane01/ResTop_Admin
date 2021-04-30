@@ -64,13 +64,14 @@ public class Category {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 for (DataSnapshot ds : snapshot.getChildren()) {
-                    String name = snapshot.child("Name").toString();
-                    Option.ReadOptions(ds.getKey(), new Option.Options() {
+                    String name = ds.child("Name").getValue(String.class);
+                    AllCategories.add(new Category(ds.getKey(), name, null));
+                    /*Option.ReadOptions(ds.getKey(), new Option.Options() {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {
                             AllCategories.add(new Category(ds.getKey(), name, AllOptions));
                         }
-                    });
+                    });*/
                 }
                 categories.isLoaded(AllCategories);
             }
