@@ -13,12 +13,12 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
 /*
-        Category.AddCategory("Pizza");
-        Category.AddCategory("Plat");
-        Option.AddOption("-MZY6Q9QsXE31RIcoEs0",new Option("Pizza 1",250,"img1.jpg","Descrition"));
-        Option.AddOption("-MZY6Q9QsXE31RIcoEs0",new Option("Pizza 2",350,"img2.jpg","Descrition"));
-        Option.AddOption("-MZY6Q9Y8aWBLwaA1OQf",new Option("Plat 1",400,"img3.jpg","Descrition"));
-        Option.AddOption("-MZY6Q9Y8aWBLwaA1OQf",new Option("Plat 2",500,"img4.jpg","Descrition"));
+        Category.AddCategory("Option 3");
+        Category.AddCategory("Option 4");
+        Option.AddOption("-MZYwssDlN2MBJHfGptj",new Option("Option 1",150,"img1.jpg","Descrition"));
+        Option.AddOption("-MZYwssJ6WI4TzYSj_Kk",new Option("Option 1",200,"img2.jpg","Descrition"));
+        Option.AddOption("-MZYwssJ6WI4TzYSj_Kk",new Option("Option 2",700,"img3.jpg","Descrition"));
+        Option.AddOption("-MZYwssJ6WI4TzYSj_Kk",new Option("Option 3",800,"img4.jpg","Descrition"));
 */
 
         Intent intent=new Intent(this,Menu.class);

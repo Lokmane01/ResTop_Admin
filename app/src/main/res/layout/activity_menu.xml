@@ -36,8 +36,8 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
             <TextView
-                android:text="Pizza"
-                style="@style/CategoryTitle"/>
+                android:text=""
+                style="@style/CategoryName"/>
         </LinearLayout>
     </HorizontalScrollView>
 

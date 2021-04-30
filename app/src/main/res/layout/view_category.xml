@@ -10,7 +10,7 @@
         android:orientation="vertical">
         <TextView
             android:id="@+id/CategoryName"
-            style="@style/VCategoryTitle"
+            style="@style/VCategoryName"
             android:text="Category"/>
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView

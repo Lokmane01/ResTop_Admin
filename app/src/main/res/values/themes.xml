@@ -23,7 +23,7 @@
         <item name="android:fontFamily">monospace</item>
         <item name="android:paddingLeft">6dp</item>
     </style>
-    <style name="CategoryTitle">
+    <style name="CategoryName">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:textSize">18dp</item>
@@ -34,7 +34,7 @@
         <item name="android:paddingRight">16dp</item>
         <item name="android:gravity">center</item>
     </style>
-    <style name="VCategoryTitle">
+    <style name="VCategoryName">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:textSize">18dp</item>
@@ -43,7 +43,7 @@
         <item name="android:fontFamily">monospace</item>
         <item name="android:gravity">center_vertical</item>
     </style>
-    <style name="VOptionTitle">
+    <style name="VOptionName">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">24dp</item>
         <item name="android:textSize">16dp</item>
