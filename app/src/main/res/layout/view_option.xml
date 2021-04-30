@@ -18,13 +18,13 @@
         android:orientation="vertical"
         android:layout_marginLeft="8dp">
         <TextView
-            android:text="Pizza 1"
+            android:text="Option"
             style="@style/VOptionTitle"/>
         <TextView
-            android:text="érouler la pâte à pizza sur le lèche frite de votre four"
+            android:text="Description"
             style="@style/VOptionDescription"/>
         <TextView
-            android:text="250 DZD"
+            android:text="Price"
             style="@style/VOptionPrice"/>
     </LinearLayout>
 </LinearLayout>
