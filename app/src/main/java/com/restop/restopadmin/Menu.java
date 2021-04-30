@@ -18,7 +18,6 @@ import java.util.ArrayList;
 
 public class Menu extends AppCompatActivity {
     CustomAdapter adapter;
-    Activity thisA;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,8 +26,8 @@ public class Menu extends AppCompatActivity {
 
 
         RecyclerView recyclerView = findViewById(R.id.Menu);
+        recyclerView.removeAllViews();
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        thisA=this;
 
         Category.ReadCategories(new Category.Categories() {
             @Override
@@ -42,7 +41,9 @@ public class Menu extends AppCompatActivity {
                         public void isLoaded(ArrayList<Option> AllOptions) {
                             AllCategories.get(finalI).setAllOptions(AllOptions);
 
+
                             if(finalI==AllCategories.size()-1) recyclerView.setAdapter(adapter);
+                            recyclerView.removeAllViews();
                         }
                     });
                 }
@@ -126,17 +127,15 @@ public class Menu extends AppCompatActivity {
                     String price = AllOptions.get(position).getPrice() +" DZD";
                     viewHolder1.getOptionPrice().setText(price);
                     //viewHolder1.OptionName.setText(AllOptions.get(position).getName());
-
-                    Toast.makeText(Menu.this,""+position,Toast.LENGTH_LONG).show();
                     break;
 
                 default:
                     ViewHolder0 viewHolder0=(ViewHolder0) Holder;
                     viewHolder0.getCategoryName().setText(AllCategories.get(position).getName());
 
-                    viewHolder0.CategoryOptions.setLayoutManager(new LinearLayoutManager(thisA));
-                    adapter = new CustomAdapter(AllCategories.get(position).getAllOptions(),1);
-                    viewHolder0.CategoryOptions.setAdapter(adapter);
+                    viewHolder0.CategoryOptions.setLayoutManager(new LinearLayoutManager(Menu.this));
+                    CustomAdapter adapterO = new CustomAdapter(AllCategories.get(position).getAllOptions(),1);
+                    viewHolder0.CategoryOptions.setAdapter(adapterO);
 
                     break;
             }
