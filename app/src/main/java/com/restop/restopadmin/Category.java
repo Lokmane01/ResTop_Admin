@@ -66,6 +66,7 @@ public class Category {
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String name = ds.child("Name").getValue(String.class);
                     AllCategories.add(new Category(ds.getKey(), name, null));
+
                     /*Option.ReadOptions(ds.getKey(), new Option.Options() {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {

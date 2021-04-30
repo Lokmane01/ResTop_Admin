@@ -30,6 +30,7 @@ public class Menu extends AppCompatActivity {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 adapter = new CustomAdapter(AllCategories);
+                Toast.makeText(Menu.this,"2021 ",Toast.LENGTH_LONG).show();
 
                 for (int i=0;i<AllCategories.size();i++){
                     int finalI = i;
@@ -37,10 +38,11 @@ public class Menu extends AppCompatActivity {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {
                             AllCategories.get(finalI).setAllOptions(AllOptions);
+
+                            if(finalI==AllCategories.size()-1) recyclerView.setAdapter(adapter);
                         }
                     });
                 }
-                recyclerView.setAdapter(adapter);
 
             }
         });
