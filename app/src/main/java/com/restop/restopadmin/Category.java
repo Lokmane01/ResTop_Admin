@@ -63,6 +63,7 @@ public class Category {
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                AllCategories.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String name = ds.child("Name").getValue(String.class);
                     AllCategories.add(new Category(ds.getKey(), name, null));

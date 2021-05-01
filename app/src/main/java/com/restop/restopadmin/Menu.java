@@ -26,7 +26,6 @@ public class Menu extends AppCompatActivity {
 
 
         RecyclerView recyclerView = findViewById(R.id.Menu);
-        recyclerView.removeAllViews();
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         Category.ReadCategories(new Category.Categories() {
@@ -42,8 +41,7 @@ public class Menu extends AppCompatActivity {
                             AllCategories.get(finalI).setAllOptions(AllOptions);
 
 
-                            if(finalI==AllCategories.size()-1) recyclerView.setAdapter(adapter);
-                            recyclerView.removeAllViews();
+                            if(finalI==AllCategories.size()-1)  recyclerView.setAdapter(adapter);
                         }
                     });
                 }

@@ -5,7 +5,9 @@
     android:layout_height="wrap_content"
     android:id="@+id/option_view"
     android:orientation="horizontal"
-    android:padding="8dp">
+    android:padding="8dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/view_option">
 
     <ImageView
         android:id="@+id/OptionImg"

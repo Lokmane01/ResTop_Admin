@@ -88,7 +88,6 @@ public class Option {
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                AllOptions.clear();
                 for (DataSnapshot ds:snapshot.getChildren()) {
                     Option o=ds.getValue(Option.class);
                     AllOptions.add(o);
