@@ -16,7 +16,7 @@ public class Category {
     private String Id;
     private String Name;
     private ArrayList<Option> AllOptions;
-    interface Categories{
+    interface CategoriesStatus{
         void isLoaded(ArrayList<Category> AllCategories);
     }
 
@@ -56,7 +56,7 @@ public class Category {
         AllOptions = allOptions;
     }
 
-    public static void ReadCategories(final Categories categories) {
+    public static void ReadCategories(final CategoriesStatus categoriesStatus) {
         final ArrayList<Category> AllCategories = new ArrayList<>();
 
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("Menu");
@@ -66,11 +66,11 @@ public class Category {
                 AllCategories.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String name = ds.child("Name").getValue(String.class);
-                    Option.ReadOptions(ds.getKey(), new Option.Options() {
+                    Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
                         @Override
                         public void isLoaded(ArrayList<Option> AllOptions) {
                             AllCategories.add(new Category(ds.getKey(), name, AllOptions));
-                            if(snapshot.getChildrenCount()==AllCategories.size()) categories.isLoaded(AllCategories);
+                            if(snapshot.getChildrenCount()==AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
                         }
                     });
                 }

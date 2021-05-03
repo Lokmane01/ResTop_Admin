@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Activity;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 
 public class Menu extends AppCompatActivity {
     CustomAdapter adapter;
+    CustomAdapter adapter2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,14 +34,18 @@ public class Menu extends AppCompatActivity {
 
 
         RecyclerView recyclerView = findViewById(R.id.Menu);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        RecyclerView recyclerView2 = findViewById(R.id.AllCategories);
 
-        Category.ReadCategories(new Category.Categories() {
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView2.setLayoutManager(new LinearLayoutManager(this,RecyclerView.HORIZONTAL,false));
+
+        Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 adapter = new CustomAdapter(AllCategories);
+                adapter2 = new CustomAdapter(2,AllCategories);
                 recyclerView.setAdapter(adapter);
-                Toast.makeText(Menu.this,"s= "+AllCategories.size(),Toast.LENGTH_LONG).show();
+                recyclerView2.setAdapter(adapter2);
             }
         });
     }
@@ -88,8 +94,27 @@ public class Menu extends AppCompatActivity {
             public ImageView getOptionImg() { return OptionImg;  }
         }
 
+
+        public class ViewHolder2 extends RecyclerView.ViewHolder {
+            private final TextView CategoryName;
+
+            public ViewHolder2(View view) {
+                super(view);
+
+                CategoryName = view.findViewById(R.id.CategoryName);
+            }
+
+            public TextView getCategoryName() {
+                return CategoryName;
+            }
+        }
+
         public CustomAdapter(ArrayList<Category> allCategories) {
             AllCategories = allCategories;
+        }
+        public CustomAdapter(int viewType, ArrayList<Category> allCategories) {
+            AllCategories = allCategories;
+            ViewType=viewType;
         }
         public CustomAdapter(ArrayList<Option> allOptions,int viewType) {
             AllOptions = allOptions;
@@ -100,10 +125,13 @@ public class Menu extends AppCompatActivity {
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             View view0 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_category, parent, false);
             View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_option, parent, false);
+            View view2 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_list_category, parent, false);
 
             switch (ViewType){
                 case 1:
                     return new ViewHolder1(view1);
+                case 2:
+                    return new ViewHolder2(view2);
                 default:
                     return new ViewHolder0(view0);
             }
@@ -118,7 +146,16 @@ public class Menu extends AppCompatActivity {
                     viewHolder1.getOptionDescription().setText(AllOptions.get(position).getDescription());
                     String price = AllOptions.get(position).getPrice() +" DZD";
                     viewHolder1.getOptionPrice().setText(price);
-                    //viewHolder1.OptionName.setText(AllOptions.get(position).getName());
+                    Option.getImg(AllOptions.get(position).getImgName(), new Option.ImgStatus() {
+                        @Override
+                        public void isLoaded(Bitmap img) {
+                            viewHolder1.getOptionImg().setImageBitmap(img);
+                        }
+                    });
+                    break;
+                case 2:
+                    ViewHolder2 viewHolder2=(ViewHolder2) Holder;
+                    viewHolder2.getCategoryName().setText(AllCategories.get(position).getName());
                     break;
 
                 default:

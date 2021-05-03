@@ -10,8 +10,14 @@
         android:orientation="vertical">
         <TextView
             android:id="@+id/CategoryName"
-            style="@style/VCategoryName"
-            android:text="Category"/>
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="18dp"
+            android:textColor="@color/primaryColor"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:gravity="center_vertical"
+            android:text="Name"/>
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/CategoryOptions"

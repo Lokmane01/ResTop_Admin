@@ -13,7 +13,8 @@
         android:id="@+id/OptionImg"
         android:layout_width="144dp"
         android:layout_height="96dp"
-        android:background="#eee"/>
+        android:background="#eee"
+        android:scaleType="fitXY"/>
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="96dp"
@@ -22,15 +23,33 @@
         android:layout_marginLeft="8dp">
         <TextView
             android:id="@+id/OptionName"
-            android:text="Option"
-            style="@style/VOptionName"/>
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:textSize="16dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:text="Name"/>
         <TextView
             android:id="@+id/OptionDescription"
-            android:text="Description"
-            style="@style/VOptionDescription"/>
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:paddingLeft="8dp"
+            android:textSize="14dp"
+            android:lines="2"
+            android:textColor="@color/eblack"
+            android:fontFamily="monospace"
+            android:gravity="center_vertical"
+            android:text="Description"/>
         <TextView
             android:id="@+id/OptionPrice"
-            android:text="Price"
-            style="@style/VOptionPrice"/>
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:textSize="16dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:gravity="right"
+            android:text="Price"/>
     </LinearLayout>
 </LinearLayout>
