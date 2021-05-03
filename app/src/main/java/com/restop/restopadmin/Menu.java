@@ -1,5 +1,6 @@
 package com.restop.restopadmin;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -13,6 +14,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 
@@ -28,24 +34,19 @@ public class Menu extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.Menu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
+        FirebaseDatabase.getInstance().getReference().child("Menu").get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                Toast.makeText(Menu.this,""+task.getResult().getChildrenCount(),Toast.LENGTH_LONG).show();
+            }
+        });
+
         Category.ReadCategories(new Category.Categories() {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 adapter = new CustomAdapter(AllCategories);
-
-                for (int i=0;i<AllCategories.size();i++){
-                    int finalI = i;
-                    Option.ReadOptions(AllCategories.get(i).getId(), new Option.Options() {
-                        @Override
-                        public void isLoaded(ArrayList<Option> AllOptions) {
-                            AllCategories.get(finalI).setAllOptions(AllOptions);
-
-
-                            if(finalI==AllCategories.size()-1)  recyclerView.setAdapter(adapter);
-                        }
-                    });
-                }
-
+                recyclerView.setAdapter(adapter);
+                Toast.makeText(Menu.this,"s= "+AllCategories.size(),Toast.LENGTH_LONG).show();
             }
         });
     }

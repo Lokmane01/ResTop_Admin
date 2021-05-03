@@ -91,8 +91,8 @@ public class Option {
                 for (DataSnapshot ds:snapshot.getChildren()) {
                     Option o=ds.getValue(Option.class);
                     AllOptions.add(o);
+                    if (snapshot.getChildrenCount()==AllOptions.size()) options.isLoaded(AllOptions);
                 }
-                options.isLoaded(AllOptions);
             }
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
