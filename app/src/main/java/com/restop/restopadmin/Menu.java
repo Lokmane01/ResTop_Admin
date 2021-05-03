@@ -34,13 +34,6 @@ public class Menu extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.Menu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        FirebaseDatabase.getInstance().getReference().child("Menu").get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DataSnapshot> task) {
-                Toast.makeText(Menu.this,""+task.getResult().getChildrenCount(),Toast.LENGTH_LONG).show();
-            }
-        });
-
         Category.ReadCategories(new Category.Categories() {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
