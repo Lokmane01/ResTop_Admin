@@ -24,8 +24,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.util.ArrayList;
 
 public class Menu extends AppCompatActivity {
-    CustomAdapter adapter;
-    CustomAdapter adapter2;
+    RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +32,7 @@ public class Menu extends AppCompatActivity {
         setContentView(R.layout.activity_menu);
 
 
-        RecyclerView recyclerView = findViewById(R.id.Menu);
+        recyclerView = findViewById(R.id.Menu);
         RecyclerView recyclerView2 = findViewById(R.id.AllCategories);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -42,8 +41,8 @@ public class Menu extends AppCompatActivity {
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
-                adapter = new CustomAdapter(AllCategories);
-                adapter2 = new CustomAdapter(2,AllCategories);
+                CustomAdapter adapter = new CustomAdapter(AllCategories);
+                CustomAdapter adapter2 = new CustomAdapter(2,AllCategories);
                 recyclerView.setAdapter(adapter);
                 recyclerView2.setAdapter(adapter2);
             }
@@ -156,6 +155,12 @@ public class Menu extends AppCompatActivity {
                 case 2:
                     ViewHolder2 viewHolder2=(ViewHolder2) Holder;
                     viewHolder2.getCategoryName().setText(AllCategories.get(position).getName());
+                    viewHolder2.getCategoryName().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            recyclerView.getLayoutManager().smoothScrollToPosition(recyclerView,new RecyclerView.State(), position);
+                        }
+                    });
                     break;
 
                 default:
