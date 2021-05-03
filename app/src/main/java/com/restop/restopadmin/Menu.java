@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,11 +26,15 @@ import java.util.ArrayList;
 
 public class Menu extends AppCompatActivity {
     RecyclerView recyclerView;
-
+    ProgressBar progressBar;
+    LinearLayout VMenu;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
+
+        progressBar=findViewById(R.id.progressBar);
+        VMenu=findViewById(R.id.VMenu);
 
 
         recyclerView = findViewById(R.id.Menu);
@@ -45,6 +50,9 @@ public class Menu extends AppCompatActivity {
                 CustomAdapter adapter2 = new CustomAdapter(2,AllCategories);
                 recyclerView.setAdapter(adapter);
                 recyclerView2.setAdapter(adapter2);
+
+                progressBar.setVisibility(View.INVISIBLE);
+                VMenu.setVisibility(View.VISIBLE);
             }
         });
     }
