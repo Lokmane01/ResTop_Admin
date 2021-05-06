@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:title="Edit"
+        android:id="@+id/Menu_Edit"
+        />
+    <item
+        android:title="Add new Option"
+        android:id="@+id/Menu_Add_New_Option"
+        />
+    <item
+        android:title="Delete"
+        android:id="@+id/Menu_Delete"
+        />
+</menu>

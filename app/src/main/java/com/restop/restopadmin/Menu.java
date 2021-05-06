@@ -1,27 +1,20 @@
 package com.restop.restopadmin;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.app.Activity;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 
@@ -33,6 +26,7 @@ public class Menu extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
+
 
         progressBar=findViewById(R.id.progressBar);
         VMenu=findViewById(R.id.VMenu);
@@ -64,21 +58,24 @@ public class Menu extends AppCompatActivity {
         private ArrayList<Category> AllCategories;
         private ArrayList<Option> AllOptions;
         private int ViewType=0;
+        private String Id;
 
         public class ViewHolder0 extends RecyclerView.ViewHolder {
             private final TextView CategoryName;
             private final RecyclerView CategoryOptions;
+            private androidx.appcompat.widget.Toolbar toolbar;
 
             public ViewHolder0(View view) {
                 super(view);
 
                 CategoryName = view.findViewById(R.id.CategoryName);
                 CategoryOptions = view.findViewById(R.id.CategoryOptions);
+                toolbar = view.findViewById(R.id.ToolBar);
             }
 
-            public TextView getCategoryName() {
-                return CategoryName;
-            }
+            public RecyclerView getCategoryOptions() { return CategoryOptions;    }
+            public Toolbar getToolbar() { return toolbar;   }
+            public TextView getCategoryName() {  return CategoryName;  }
         }
 
         public class ViewHolder1 extends RecyclerView.ViewHolder {
@@ -86,6 +83,7 @@ public class Menu extends AppCompatActivity {
             private final TextView OptionDescription;
             private final TextView OptionPrice;
             private final ImageView OptionImg;
+            private androidx.appcompat.widget.Toolbar toolbar;
 
             public ViewHolder1(View view) {
                 super(view);
@@ -94,6 +92,7 @@ public class Menu extends AppCompatActivity {
                 OptionDescription = view.findViewById(R.id.OptionDescription);
                 OptionPrice = view.findViewById(R.id.OptionPrice);
                 OptionImg = view.findViewById(R.id.OptionImg);
+                toolbar = view.findViewById(R.id.ToolBar);
 
             }
 
@@ -101,6 +100,7 @@ public class Menu extends AppCompatActivity {
             public TextView getOptionDescription() { return OptionDescription;  }
             public TextView getOptionPrice() { return OptionPrice;  }
             public ImageView getOptionImg() { return OptionImg;  }
+            public Toolbar getToolbar() { return toolbar;   }
         }
 
 
@@ -125,9 +125,10 @@ public class Menu extends AppCompatActivity {
             AllCategories = allCategories;
             ViewType=viewType;
         }
-        public CustomAdapter(ArrayList<Option> allOptions,int viewType) {
-            AllOptions = allOptions;
+        public CustomAdapter(int viewType, ArrayList<Option> allOptions,String id) {
             ViewType=viewType;
+            AllOptions = allOptions;
+            Id=id;
         }
 
         @Override
@@ -161,6 +162,26 @@ public class Menu extends AppCompatActivity {
                             viewHolder1.getOptionImg().setImageBitmap(img);
                         }
                     });
+
+
+                    viewHolder1.getToolbar().getMenu().clear();
+                    viewHolder1.getToolbar().inflateMenu(R.menu.toolbar_option);
+                    viewHolder1.getToolbar().setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem item) {
+                            switch (item.getItemId()){
+                                case R.id.Menu_Edit:
+
+                                    break;
+                                case R.id.Menu_Delete:
+                                    Option.DeleteOption(Id,AllOptions.get(position).getId());
+                                    break;
+                            }
+                            return false;
+                        }
+                    });
+
+
                     break;
                 case 2:
                     ViewHolder2 viewHolder2=(ViewHolder2) Holder;
@@ -177,9 +198,27 @@ public class Menu extends AppCompatActivity {
                     ViewHolder0 viewHolder0=(ViewHolder0) Holder;
                     viewHolder0.getCategoryName().setText(AllCategories.get(position).getName());
 
-                    viewHolder0.CategoryOptions.setLayoutManager(new LinearLayoutManager(Menu.this));
-                    CustomAdapter adapterO = new CustomAdapter(AllCategories.get(position).getAllOptions(),1);
-                    viewHolder0.CategoryOptions.setAdapter(adapterO);
+                    viewHolder0.getToolbar().getMenu().clear();
+                    viewHolder0.getToolbar().inflateMenu(R.menu.toolbar_category);
+                    viewHolder0.getToolbar().setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem item) {
+                            switch (item.getItemId()){
+                                case R.id.Menu_Edit:
+
+                                    break;
+                                case R.id.Menu_Delete:
+                                    Category.DeleteCategory(AllCategories.get(position).getId());
+                                    break;
+                            }
+                            return false;
+                        }
+                    });
+
+
+                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
+                    CustomAdapter adapterO = new CustomAdapter(1,AllCategories.get(position).getAllOptions(),AllCategories.get(position).getId());
+                    viewHolder0.getCategoryOptions().setAdapter(adapterO);
 
                     break;
             }
