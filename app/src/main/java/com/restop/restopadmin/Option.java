@@ -134,13 +134,17 @@ public class Option {
         ref.setValue(option);
     }
 
-    public static void EditOption(String id,String idOp,Option option){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(idOp);
+    public static void EditOption(String id,Option option){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(option.getId());
         ref.setValue(option);
     }
 
-    public static void DeleteOption(String id,String idOp){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(idOp);
+    public static void DeleteOption(String id,Option option){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(option.getId());
         ref.removeValue();
+        if(!option.getImgName().equals("default.jpg")) {
+            String ImgPath = "Menu/" + option.getImgName();
+            FirebaseStorage.getInstance().getReference().child(ImgPath).delete();
+        }
     }
 }

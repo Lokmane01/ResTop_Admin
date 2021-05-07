@@ -88,7 +88,7 @@ public class Category {
         ref.child("Name").setValue(name);
     }
 
-    public static void EditCategory(String id,String name){
+    public static void EditCategoryName(String id,String name){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("Name");
         ref.setValue(name);
     }

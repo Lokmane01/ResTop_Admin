@@ -1,27 +1,56 @@
 package com.restop.restopadmin;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.UploadTask;
+
+import java.io.ByteArrayOutputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Menu extends AppCompatActivity {
+    ArrayList<Category> AllCategories;
+
     RecyclerView recyclerView;
     ProgressBar progressBar;
     LinearLayout VMenu;
+
+    AlertDialog.Builder alertDialog;
+    Dialog dialog;
+    View view;
+
+    Bitmap bitmap;
+    ImageView DialogOptionImage;
+    ImageView DialogIImage;
+    ImageView DialogIUpload;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,8 +70,10 @@ public class Menu extends AppCompatActivity {
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
-                CustomAdapter adapter = new CustomAdapter(AllCategories);
-                CustomAdapter adapter2 = new CustomAdapter(2,AllCategories);
+                Menu.this.AllCategories=AllCategories;
+
+                CustomAdapter adapter = new CustomAdapter();
+                CustomAdapter adapter2 = new CustomAdapter(2);
                 recyclerView.setAdapter(adapter);
                 recyclerView2.setAdapter(adapter2);
 
@@ -50,15 +81,159 @@ public class Menu extends AppCompatActivity {
                 VMenu.setVisibility(View.VISIBLE);
             }
         });
-
     }
 
-    public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+    public void PopUpCategory(int categoryIndex){
+        alertDialog=new AlertDialog.Builder(this);
+        view=getLayoutInflater().inflate(R.layout.alert_dialog_category,null);
+        TextView DialogTitle=view.findViewById(R.id.dialog_title);
+        EditText DialogCategoryName=view.findViewById(R.id.dialog_category_name);
+        Button DialogBtn=view.findViewById(R.id.dialog_btn);
+        if(categoryIndex!=-1){
+            DialogTitle.setText("Edit category name");
+            DialogBtn.setText("Edit category name");
+        }
+        alertDialog.setView(view);
+        dialog=alertDialog.create();
+        dialog.show();
+        DialogBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String CategoryName=DialogCategoryName.getText().toString();
+                if(! CategoryName.isEmpty()){
+                    if(categoryIndex!=-1) Category.EditCategoryName(AllCategories.get(categoryIndex).getId(),CategoryName);
+                    else Category.AddCategory(CategoryName);
+                    dialog.dismiss();
+                }
+            }
+        });
+    }
 
-        private ArrayList<Category> AllCategories;
-        private ArrayList<Option> AllOptions;
+    public void PopUpOption(int categoryIndex,int position){
+        alertDialog=new AlertDialog.Builder(this);
+        view=getLayoutInflater().inflate(R.layout.alert_dialog_option,null);
+
+        TextView DialogTitle=view.findViewById(R.id.dialog_title);
+        EditText DialogOptionName=view.findViewById(R.id.dialog_option_name);
+        EditText DialogOptionPrice=view.findViewById(R.id.dialog_option_price);
+        EditText DialogOptionDescription=view.findViewById(R.id.dialog_option_description);
+        DialogOptionImage=view.findViewById(R.id.dialog_option_image);
+        DialogIImage=view.findViewById(R.id.dialog_icon_image);
+        DialogIUpload=view.findViewById(R.id.dialog_icon_upload);
+        ProgressBar DialogProgressbar=view.findViewById(R.id.dialog_progressbar);
+
+        Button DialogBtn=view.findViewById(R.id.dialog_btn);
+
+
+        Option option=new Option();
+        if(position!=-1){
+            DialogTitle.setText("Edit Option");
+            DialogBtn.setText("Edit Option");
+            DialogOptionName.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getName());
+            DialogOptionPrice.setText(String.valueOf(AllCategories.get(categoryIndex).getAllOptions().get(position).getPrice()));
+            DialogOptionDescription.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getDescription());
+        }else option.setImgName("default.jpg");
+
+        alertDialog.setView(view);
+        dialog=alertDialog.create();
+        dialog.show();
+
+        DialogBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(!DialogOptionName.getText().toString().isEmpty() && !DialogOptionPrice.getText().toString().isEmpty() && !DialogOptionDescription.getText().toString().isEmpty()){
+                    option.setName(DialogOptionName.getText().toString());
+                    option.setPrice(Integer.parseInt(DialogOptionPrice.getText().toString()));
+                    option.setDescription(DialogOptionDescription.getText().toString());
+
+                    if(position!=-1){
+                        option.setId(AllCategories.get(categoryIndex).getAllOptions().get(position).getId());
+                        Option.EditOption(AllCategories.get(categoryIndex).getId(),option);
+                    }
+                    else {
+                        Option.AddOption(AllCategories.get(categoryIndex).getId(),option);
+                    }
+                    dialog.dismiss();
+                }
+            }
+        });
+
+        DialogIImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent photoPickerIntent = new Intent(Intent.ACTION_PICK);
+                photoPickerIntent.setType("image/*");
+                startActivityForResult(photoPickerIntent, 1);
+            }
+        });
+
+        DialogIUpload.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DialogIUpload.setVisibility(View.INVISIBLE);
+                DialogProgressbar.setVisibility(View.VISIBLE);
+
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
+                byte[] data = baos.toByteArray();
+
+                Random random=new Random();
+                int r0=random.nextInt(20);
+                int r1=random.nextInt(20)+20;
+                int r2=random.nextInt(20)+30;
+
+                String OptionImgName="img_"+ categoryIndex +r0+r1+r2+ ".jpg";
+                option.setImgName(OptionImgName);
+
+
+                String imgPath="Menu/"+OptionImgName;
+                UploadTask uploadTask = FirebaseStorage.getInstance().getReference().child(imgPath).putBytes(data);
+                uploadTask.addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception exception) {
+                        DialogIUpload.setVisibility(View.VISIBLE);
+                        DialogProgressbar.setVisibility(View.INVISIBLE);
+                    }
+                }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                    @Override
+                    public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                        DialogProgressbar.setVisibility(View.INVISIBLE);
+                    }
+                });
+            }
+        });
+    }
+
+
+    @Override
+    protected void onActivityResult(int reqCode, int resultCode, Intent data) {
+        super.onActivityResult(reqCode, resultCode, data);
+        if (resultCode == RESULT_OK && reqCode == 1) {
+            try {
+                final Uri imageUri = data.getData();
+                final InputStream imageStream = getContentResolver().openInputStream(imageUri);
+                final Bitmap b = BitmapFactory.decodeStream(imageStream);
+                bitmap=Bitmap.createScaledBitmap(b, 392, 248, false);
+
+                DialogOptionImage.setImageBitmap(bitmap);
+                DialogIImage.setVisibility(View.INVISIBLE);
+                DialogIUpload.setVisibility(View.VISIBLE);
+
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+                Toast.makeText(Menu.this, "Something went wrong", Toast.LENGTH_LONG).show();
+            }
+        }else {
+            Toast.makeText(Menu.this, "You haven't picked Image",Toast.LENGTH_LONG).show();
+        }
+    }
+
+
+
+
+    public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private int ViewType=0;
-        private String Id;
+        private int CategoryIndex;
 
         public class ViewHolder0 extends RecyclerView.ViewHolder {
             private final TextView CategoryName;
@@ -118,17 +293,14 @@ public class Menu extends AppCompatActivity {
             }
         }
 
-        public CustomAdapter(ArrayList<Category> allCategories) {
-            AllCategories = allCategories;
+        public CustomAdapter() {
         }
-        public CustomAdapter(int viewType, ArrayList<Category> allCategories) {
-            AllCategories = allCategories;
+        public CustomAdapter(int viewType) {
             ViewType=viewType;
         }
-        public CustomAdapter(int viewType, ArrayList<Option> allOptions,String id) {
+        public CustomAdapter(int viewType, int categoryIndex) {
             ViewType=viewType;
-            AllOptions = allOptions;
-            Id=id;
+            CategoryIndex=categoryIndex;
         }
 
         @Override
@@ -152,11 +324,11 @@ public class Menu extends AppCompatActivity {
             switch (ViewType) {
                 case 1:
                     ViewHolder1 viewHolder1=(ViewHolder1) Holder;
-                    viewHolder1.getOptionName().setText(AllOptions.get(position).getName());
-                    viewHolder1.getOptionDescription().setText(AllOptions.get(position).getDescription());
-                    String price = AllOptions.get(position).getPrice() +" DZD";
+                    viewHolder1.getOptionName().setText(AllCategories.get(CategoryIndex).getAllOptions().get(position).getName());
+                    viewHolder1.getOptionDescription().setText(AllCategories.get(CategoryIndex).getAllOptions().get(position).getDescription());
+                    String price = AllCategories.get(CategoryIndex).getAllOptions().get(position).getPrice() +" DZD";
                     viewHolder1.getOptionPrice().setText(price);
-                    Option.getImg(AllOptions.get(position).getImgName(), new Option.ImgStatus() {
+                    Option.getImg(AllCategories.get(CategoryIndex).getAllOptions().get(position).getImgName(), new Option.ImgStatus() {
                         @Override
                         public void isLoaded(Bitmap img) {
                             viewHolder1.getOptionImg().setImageBitmap(img);
@@ -171,10 +343,10 @@ public class Menu extends AppCompatActivity {
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
                                 case R.id.Menu_Edit:
-
+                                    PopUpOption(CategoryIndex,position);
                                     break;
                                 case R.id.Menu_Delete:
-                                    Option.DeleteOption(Id,AllOptions.get(position).getId());
+                                    Option.DeleteOption(AllCategories.get(CategoryIndex).getId(),AllCategories.get(CategoryIndex).getAllOptions().get(position));
                                     break;
                             }
                             return false;
@@ -205,7 +377,10 @@ public class Menu extends AppCompatActivity {
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
                                 case R.id.Menu_Edit:
-
+                                    PopUpCategory(position);
+                                    break;
+                                case R.id.Menu_Add_New_Option:
+                                    PopUpOption(position,-1);
                                     break;
                                 case R.id.Menu_Delete:
                                     Category.DeleteCategory(AllCategories.get(position).getId());
@@ -217,7 +392,7 @@ public class Menu extends AppCompatActivity {
 
 
                     viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
-                    CustomAdapter adapterO = new CustomAdapter(1,AllCategories.get(position).getAllOptions(),AllCategories.get(position).getId());
+                    CustomAdapter adapterO = new CustomAdapter(1,position);
                     viewHolder0.getCategoryOptions().setAdapter(adapterO);
 
                     break;
@@ -229,7 +404,7 @@ public class Menu extends AppCompatActivity {
         public int getItemCount() {
             switch (ViewType){
                 case 1:
-                    return AllOptions.size();
+                    return AllCategories.get(CategoryIndex).getAllOptions().size();
                 default:
                     return AllCategories.size();
             }

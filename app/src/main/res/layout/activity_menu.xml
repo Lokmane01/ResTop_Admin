@@ -23,7 +23,8 @@
         android:layout_height="64dp"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:background="@color/primaryColor">
         <ImageView
             android:layout_width="48dp"
             android:layout_height="48dp"
@@ -33,17 +34,7 @@
             android:text="ResTop"
             style="@style/Title"/>
     </LinearLayout>
-<!--
-    <LinearLayout
-        android:id="@+id/VAllCategories"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/VTitle"
-        android:orientation="horizontal"
-        android:scrollbars="none">
-    </LinearLayout>
--->
+
 
     <LinearLayout
         android:visibility="invisible"
