@@ -66,14 +66,21 @@ public class Category {
                 AllCategories.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String name = ds.child("Name").getValue(String.class);
-                    Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
-                        @Override
-                        public void isLoaded(ArrayList<Option> AllOptions) {
-                            AllCategories.add(new Category(ds.getKey(), name, AllOptions));
-                            if(snapshot.getChildrenCount()==AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
-                        }
-                    });
+
+                    if (ds.child("All").exists()) {
+                        Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
+                            @Override
+                            public void isLoaded(ArrayList<Option> AllOptions) {
+                                AllCategories.add(new Category(ds.getKey(), name,  AllOptions));
+                                if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
+                            }
+                        });
+                    }else{
+                        AllCategories.add(new Category(ds.getKey(), name,  new ArrayList<>()));
+                        if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
+                    }
                 }
+                if(!snapshot.hasChildren()) categoriesStatus.isLoaded(AllCategories);
             }
 
             @Override

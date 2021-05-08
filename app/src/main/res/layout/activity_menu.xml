@@ -36,6 +36,20 @@
     </LinearLayout>
 
 
+
+    <Button
+        android:id="@+id/AddNC"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/VTitle"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:textColor="@color/white"
+        android:text="Add new category"/>
+
+
     <LinearLayout
         android:visibility="invisible"
         android:id="@+id/VMenu"
@@ -43,7 +57,7 @@
         android:layout_height="0dp"
         app:layout_constraintVertical_weight="1"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/VTitle"
+        app:layout_constraintTop_toBottomOf="@id/AddNC"
         app:layout_constraintBottom_toBottomOf="parent"
         android:orientation="vertical">
 

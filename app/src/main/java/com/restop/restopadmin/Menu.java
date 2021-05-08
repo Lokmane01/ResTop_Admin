@@ -71,7 +71,6 @@ public class Menu extends AppCompatActivity {
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 Menu.this.AllCategories=AllCategories;
-
                 CustomAdapter adapter = new CustomAdapter();
                 CustomAdapter adapter2 = new CustomAdapter(2);
                 recyclerView.setAdapter(adapter);
@@ -79,6 +78,14 @@ public class Menu extends AppCompatActivity {
 
                 progressBar.setVisibility(View.INVISIBLE);
                 VMenu.setVisibility(View.VISIBLE);
+            }
+        });
+
+        Button btn=findViewById(R.id.AddNC);
+        btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PopUpCategory(-1);
             }
         });
     }
