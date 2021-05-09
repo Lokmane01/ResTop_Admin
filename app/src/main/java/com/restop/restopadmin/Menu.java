@@ -69,6 +69,11 @@ public class Menu extends AppCompatActivity {
 
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
+            public void isChanged() {
+                VMenu.setVisibility(View.INVISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
+            }
+            @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
                 Menu.this.AllCategories=AllCategories;
                 CustomAdapter adapter = new CustomAdapter();
@@ -139,6 +144,7 @@ public class Menu extends AppCompatActivity {
             DialogOptionName.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getName());
             DialogOptionPrice.setText(String.valueOf(AllCategories.get(categoryIndex).getAllOptions().get(position).getPrice()));
             DialogOptionDescription.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getDescription());
+            option.setImgName(AllCategories.get(categoryIndex).getAllOptions().get(position).getImgName());
         }else option.setImgName("default.jpg");
 
         alertDialog.setView(view);
@@ -390,7 +396,7 @@ public class Menu extends AppCompatActivity {
                                     PopUpOption(position,-1);
                                     break;
                                 case R.id.Menu_Delete:
-                                    Category.DeleteCategory(AllCategories.get(position).getId());
+                                    Category.DeleteCategory(AllCategories.get(position));
                                     break;
                             }
                             return false;

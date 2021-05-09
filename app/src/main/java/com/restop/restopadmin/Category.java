@@ -17,6 +17,7 @@ public class Category {
     private String Name;
     private ArrayList<Option> AllOptions;
     interface CategoriesStatus{
+        void isChanged();
         void isLoaded(ArrayList<Category> AllCategories);
     }
 
@@ -63,6 +64,8 @@ public class Category {
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                categoriesStatus.isChanged();
+
                 AllCategories.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     String name = ds.child("Name").getValue(String.class);
@@ -100,8 +103,9 @@ public class Category {
         ref.setValue(name);
     }
 
-    public static void DeleteCategory(String id){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id);
+    public static void DeleteCategory(Category category){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(category.getId());
+        for (int i=0;i<category.getAllOptions().size();i++) Option.DeleteOption(category.getId(),category.getAllOptions().get(i));
         ref.removeValue();
     }
 
