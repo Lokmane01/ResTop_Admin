@@ -70,12 +70,10 @@ public class Menu extends AppCompatActivity {
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isChanged() {
-                VMenu.setVisibility(View.INVISIBLE);
-                progressBar.setVisibility(View.VISIBLE);
             }
             @Override
             public void isLoaded(ArrayList<Category> AllCategories) {
-                Menu.this.AllCategories=AllCategories;
+                Menu.this.AllCategories = Category.OrderCategories(AllCategories);
                 CustomAdapter adapter = new CustomAdapter();
                 CustomAdapter adapter2 = new CustomAdapter(2);
                 recyclerView.setAdapter(adapter);
@@ -114,7 +112,7 @@ public class Menu extends AppCompatActivity {
                 String CategoryName=DialogCategoryName.getText().toString();
                 if(! CategoryName.isEmpty()){
                     if(categoryIndex!=-1) Category.EditCategoryName(AllCategories.get(categoryIndex).getId(),CategoryName);
-                    else Category.AddCategory(CategoryName);
+                    else Category.AddCategory(CategoryName,AllCategories.size());
                     dialog.dismiss();
                 }
             }

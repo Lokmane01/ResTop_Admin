@@ -15,6 +15,7 @@ import java.util.ArrayList;
 public class Category {
     private String Id;
     private String Name;
+    private int Index;
     private ArrayList<Option> AllOptions;
     interface CategoriesStatus{
         void isChanged();
@@ -27,9 +28,10 @@ public class Category {
         Name = name;
         AllOptions = allOptions;
     }
-    public Category(String id, String name, ArrayList<Option> allOptions) {
+    public Category(String id, String name, int index, ArrayList<Option> allOptions) {
         Id = id;
         Name = name;
+        Index = index;
         AllOptions = allOptions;
     }
 
@@ -48,6 +50,10 @@ public class Category {
     public void setName(String name) {
         Name = name;
     }
+
+    public int getIndex() {  return Index;  }
+
+    public void setIndex(int index) {  Index = index;  }
 
     public ArrayList<Option> getAllOptions() {
         return AllOptions;
@@ -68,18 +74,20 @@ public class Category {
 
                 AllCategories.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
-                    String name = ds.child("Name").getValue(String.class);
+                    String name = ds.child("name").getValue(String.class);
+                    int index=index = ds.child("index").getValue(int.class);
 
                     if (ds.child("All").exists()) {
+                        int finalIndex = index;
                         Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
                             @Override
                             public void isLoaded(ArrayList<Option> AllOptions) {
-                                AllCategories.add(new Category(ds.getKey(), name,  AllOptions));
+                                AllCategories.add(new Category(ds.getKey(), name, finalIndex, AllOptions));
                                 if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
                             }
                         });
                     }else{
-                        AllCategories.add(new Category(ds.getKey(), name,  new ArrayList<>()));
+                        AllCategories.add(new Category(ds.getKey(), name, index, new ArrayList<>()));
                         if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
                     }
                 }
@@ -92,14 +100,13 @@ public class Category {
         });
     }
 
-    public static void AddCategory(String name){
+    public static void AddCategory(String name, int index){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push();
-        ref.child("Id").setValue(ref.getKey());
-        ref.child("Name").setValue(name);
+        ref.setValue(new Category(ref.getKey(),name,index,null));
     }
 
     public static void EditCategoryName(String id,String name){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("Name");
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("name");
         ref.setValue(name);
     }
 
@@ -109,4 +116,15 @@ public class Category {
         ref.removeValue();
     }
 
+    public static ArrayList<Category> OrderCategories(ArrayList<Category> allCategories){
+        Category category;
+        for (int i=0;i<allCategories.size()-1;i++)
+            for(int j=i+1;j<allCategories.size();j++)
+                if(allCategories.get(i).getIndex()>=allCategories.get(j).getIndex()) {
+                    category = allCategories.get(i);
+                    allCategories.set(i,allCategories.get(j));
+                    allCategories.set(j,category);
+                }
+        return allCategories;
+    }
 }
