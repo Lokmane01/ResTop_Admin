@@ -86,7 +86,7 @@ public class Menu extends AppCompatActivity {
             }
         });
 
-        Button btn=findViewById(R.id.AddNC);
+        ImageView btn=findViewById(R.id.AddNC);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

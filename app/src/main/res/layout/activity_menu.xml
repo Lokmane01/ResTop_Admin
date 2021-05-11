@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Menu"
-    android:background="#f3f4f8">
+    android:background="#f3f4f8"
+    android:elevation="0dp">
 
     <ProgressBar
         android:id="@+id/progressBar"
@@ -24,8 +25,13 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:gravity="center_vertical"
-        android:background="@color/primaryColor">
+        android:background="@drawable/bg"
+        android:outlineProvider="paddedBounds"
+        android:stateListAnimator="@null"
+        android:hardwareAccelerated="true"
+        android:elevation="80dp">
         <ImageView
+            android:id="@+id/AddNC"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_margin="16dp"
@@ -36,18 +42,6 @@
     </LinearLayout>
 
 
-    <Button
-        android:id="@+id/AddNC"
-        android:layout_width="wrap_content"
-        android:layout_height="36dp"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:text="Add new category"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent" />
-
 
     <LinearLayout
         android:visibility="invisible"
@@ -57,7 +51,7 @@
         app:layout_constraintVertical_weight="1"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toBottomOf="@id/VTitle"
-        app:layout_constraintBottom_toTopOf="@id/AddNC"
+        app:layout_constraintBottom_toTopOf="@id/VNav"
         android:orientation="vertical"
         android:paddingLeft="16dp"
         android:paddingTop="16dp">
@@ -70,9 +64,22 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/Menu"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:paddingRight="16dp"/>
+
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/VNav"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/bg_nav"
+        android:orientation="horizontal">
 
     </LinearLayout>
 
