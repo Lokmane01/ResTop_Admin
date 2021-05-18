@@ -317,7 +317,7 @@ public class Menu extends AppCompatActivity {
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             View view0 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_category, parent, false);
-            View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_option, parent, false);
+            View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_option_, parent, false);
             View view2 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_list_category, parent, false);
 
             switch (ViewType){

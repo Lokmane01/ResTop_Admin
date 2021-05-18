@@ -76,7 +76,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="2"
             android:textColor="@color/eblack"
-            android:hint="Category name"/>
+            android:hint="Description"/>
     </LinearLayout>
     <TextView
         android:layout_width="match_parent"
