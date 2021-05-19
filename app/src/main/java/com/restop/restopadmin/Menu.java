@@ -133,9 +133,9 @@ public class Menu extends AppCompatActivity {
                             public void onDataChange() {
                                 AllCategories.add(category);
                                 adapter.notifyItemInserted(AllCategories.size());
-                                adapter.notifyItemRangeChanged(AllCategories.size(), AllCategories.size());
+                                adapter.notifyItemRangeChanged(AllCategories.size()-1, 1);
                                 adapter2.notifyItemInserted(AllCategories.size());
-                                adapter2.notifyItemRangeChanged(AllCategories.size(), AllCategories.size());
+                                adapter2.notifyItemRangeChanged(AllCategories.size()-1, 1);
                             }
                         });
                     }
@@ -186,12 +186,11 @@ public class Menu extends AppCompatActivity {
                     if(position!=-1){
                         option.setId(AllCategories.get(categoryIndex).getAllOptions().get(position).getId());
                         Option.EditOption(AllCategories.get(categoryIndex).getId(),option);
-                        popUpOptionC.btnClicked(option);
                     }
                     else {
                         Option.AddOption(AllCategories.get(categoryIndex).getId(),option);
-                        popUpOptionC.btnClicked(option);
                     }
+                    popUpOptionC.btnClicked(option);
                 }
             }
         });
@@ -394,7 +393,7 @@ public class Menu extends AppCompatActivity {
 
                                     AllCategories.get(CategoryIndex).getAllOptions().remove(position);
                                     notifyItemRemoved(position);
-                                    notifyItemRangeChanged(position, AllCategories.size());
+                                    notifyItemRangeChanged(position, AllCategories.get(CategoryIndex).getAllOptions().size()-position);
 
                                     break;
                             }
@@ -438,9 +437,8 @@ public class Menu extends AppCompatActivity {
                                     PopUpOption(position, -1, new PopUpOptionC() {
                                         @Override
                                         public void btnClicked(Option option) {
-                                            AllCategories.get(CategoryIndex).getAllOptions().add(option);
-                                            adapterO.notifyItemInserted(AllCategories.get(CategoryIndex).getAllOptions().size());
-                                            adapterO.notifyItemRangeChanged(AllCategories.get(CategoryIndex).getAllOptions().size(),AllCategories.get(CategoryIndex).getAllOptions().size());
+                                            AllCategories.get(position).getAllOptions().add(option);
+                                            adapterO.notifyItemInserted(AllCategories.get(position).getAllOptions().size());
                                         }
                                     });
                                     break;
@@ -450,9 +448,9 @@ public class Menu extends AppCompatActivity {
                                         public void onDataChange() {
                                             AllCategories.remove(position);
                                             notifyItemRemoved(position);
-                                            notifyItemRangeChanged(position, AllCategories.size());
+                                            notifyItemRangeChanged(position, AllCategories.size()-position);
                                             adapter2.notifyItemRemoved(position);
-                                            adapter2.notifyItemRangeChanged(position, AllCategories.size());
+                                            adapter2.notifyItemRangeChanged(position, AllCategories.size()-position);
                                         }
                                     });
                                     break;
@@ -460,12 +458,16 @@ public class Menu extends AppCompatActivity {
                                     if(position!=0){
                                         notifyItemMoved(position,position-1);
                                         Category.Moved(AllCategories,position,true);
+                                        notifyItemRangeChanged(position-1, 2);
+                                        adapter2.notifyItemRangeChanged(position-1, 2);
                                     }
                                     break;
                                 case R.id.down:
                                     if(position!=AllCategories.size()-1){
                                         notifyItemMoved(position,position+1);
                                         Category.Moved(AllCategories,position,false);
+                                        notifyItemRangeChanged(position, 2);
+                                        adapter2.notifyItemRangeChanged(position, 2);
                                     }
                                     break;
 

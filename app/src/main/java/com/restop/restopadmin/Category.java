@@ -113,17 +113,32 @@ public class Category {
 
     public static void EditCategoryName(String id,String name, CategoriesStatusC categoriesStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("name");
-        ref.setValue(name);
-        categoriesStatusC.onDataChange();
+        ref.setValue(name).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) categoriesStatusC.onDataChange();
+            }
+        });
     }
 
-    public static void EditIndex(String id,int index){
+    public static void EditIndex(String id,int index, CategoriesStatusC categoriesStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("index");
-        ref.setValue(index);
+        ref.setValue(index).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) categoriesStatusC.onDataChange();
+            }
+        });
     }
 
     public static void DeleteCategory(ArrayList<Category> allCategories,int index, CategoriesStatusC categoriesStatusC){
-        for(int i=index+1;i<allCategories.size();i++) EditIndex(allCategories.get(i).getId(),i-1);
+        int k=0;
+        for(int i=index+1;i<allCategories.size();i++) EditIndex(allCategories.get(i).getId(), i - 1, new CategoriesStatusC() {
+            @Override
+            public void onDataChange() {
+
+            }
+        });
 
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(allCategories.get(index).getId());
         for (int i=0;i<allCategories.get(index).getAllOptions().size();i++) Option.DeleteOption(allCategories.get(index).getId(),allCategories.get(index).getAllOptions().get(i));
@@ -156,7 +171,17 @@ public class Category {
         allCategories.get(position).setIndex(allCategories.get(position+m).getIndex());
         allCategories.get(position+m).setIndex(index);
 
-        EditIndex(allCategories.get(position).getId(),position);
-        EditIndex(allCategories.get(position+m).getId(),position+m);
-}
+        EditIndex(allCategories.get(position).getId(), position, new CategoriesStatusC() {
+            @Override
+            public void onDataChange() {
+
+            }
+        });
+        EditIndex(allCategories.get(position + m).getId(), position + m, new CategoriesStatusC() {
+            @Override
+            public void onDataChange() {
+
+            }
+        });
+    }
 }
