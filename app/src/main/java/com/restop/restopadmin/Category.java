@@ -143,4 +143,20 @@ public class Category {
                 }
         return allCategories;
     }
+
+    public static void Moved(ArrayList<Category> allCategories, int position, boolean up){
+        int m=1;
+        if(up) m=-1;
+
+        Category category=allCategories.get(position);
+        allCategories.set(position,allCategories.get(position+m));
+        allCategories.set(position+m,category);
+
+        int index=allCategories.get(position).getIndex();
+        allCategories.get(position).setIndex(allCategories.get(position+m).getIndex());
+        allCategories.get(position+m).setIndex(index);
+
+        EditIndex(allCategories.get(position).getId(),position);
+        EditIndex(allCategories.get(position+m).getId(),position+m);
+}
 }

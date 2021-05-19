@@ -380,7 +380,7 @@ public class Menu extends AppCompatActivity {
                         @Override
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
-                                case R.id.Menu_Edit:
+                                case R.id.Edit:
                                     PopUpOption(CategoryIndex, position, new PopUpOptionC() {
                                         @Override
                                         public void btnClicked(Option option) {
@@ -389,7 +389,7 @@ public class Menu extends AppCompatActivity {
                                         }
                                     });
                                     break;
-                                case R.id.Menu_Delete:
+                                case R.id.Delete:
                                     Option.DeleteOption(AllCategories.get(CategoryIndex).getId(),AllCategories.get(CategoryIndex).getAllOptions().get(position));
 
                                     AllCategories.get(CategoryIndex).getAllOptions().remove(position);
@@ -425,14 +425,16 @@ public class Menu extends AppCompatActivity {
                     viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
                     CustomAdapter adapterO = new CustomAdapter(1,position);
                     viewHolder0.getCategoryOptions().setAdapter(adapterO);
+
+
                     viewHolder0.getToolbar().setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
                         @Override
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
-                                case R.id.Menu_Edit:
+                                case R.id.Edit:
                                     PopUpCategory(position);
                                     break;
-                                case R.id.Menu_Add_New_Option:
+                                case R.id.Add_New_Option:
                                     PopUpOption(position, -1, new PopUpOptionC() {
                                         @Override
                                         public void btnClicked(Option option) {
@@ -442,7 +444,7 @@ public class Menu extends AppCompatActivity {
                                         }
                                     });
                                     break;
-                                case R.id.Menu_Delete:
+                                case R.id.Delete:
                                     Category.DeleteCategory(AllCategories, position, new Category.CategoriesStatusC() {
                                         @Override
                                         public void onDataChange() {
@@ -454,6 +456,19 @@ public class Menu extends AppCompatActivity {
                                         }
                                     });
                                     break;
+                                case R.id.up:
+                                    if(position!=0){
+                                        notifyItemMoved(position,position-1);
+                                        Category.Moved(AllCategories,position,true);
+                                    }
+                                    break;
+                                case R.id.down:
+                                    if(position!=AllCategories.size()-1){
+                                        notifyItemMoved(position,position+1);
+                                        Category.Moved(AllCategories,position,false);
+                                    }
+                                    break;
+
                             }
                             return false;
                         }

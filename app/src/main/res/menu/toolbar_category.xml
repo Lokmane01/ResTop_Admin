@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/down"
+        android:title="Down"
+        android:icon="@drawable/ic_baseline_keyboard_arrow_down"
+        app:showAsAction="always"
+        />
+    <item android:id="@+id/up"
+        android:title="Up"
+        android:icon="@drawable/ic_baseline_keyboard_arrow_up"
+        app:showAsAction="always"
+        />
     <item
         android:title="Edit name"
-        android:id="@+id/Menu_Edit"
+        android:id="@+id/Edit"
         />
     <item
         android:title="Add new Option"
-        android:id="@+id/Menu_Add_New_Option"
+        android:id="@+id/Add_New_Option"
         />
     <item
         android:title="Delete"
-        android:id="@+id/Menu_Delete"
+        android:id="@+id/Delete"
         />
 </menu>
