@@ -7,7 +7,6 @@
     tools:context=".Menu"
     android:background="#f3f4f8"
     android:elevation="0dp">
-
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyle"
