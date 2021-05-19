@@ -38,8 +38,10 @@ import java.util.Random;
 
 public class Menu extends AppCompatActivity {
     ArrayList<Category> AllCategories;
-
+    CustomAdapter adapter;
+    CustomAdapter adapter2;
     RecyclerView recyclerView;
+    RecyclerView recyclerView2;
     ProgressBar progressBar;
     LinearLayout VMenu;
 
@@ -51,6 +53,11 @@ public class Menu extends AppCompatActivity {
     ImageView DialogOptionImage;
     ImageView DialogIImage;
     ImageView DialogIUpload;
+
+    interface PopUpOptionC{
+        void btnClicked(Option option);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,33 +69,32 @@ public class Menu extends AppCompatActivity {
 
 
         recyclerView = findViewById(R.id.Menu);
-        RecyclerView recyclerView2 = findViewById(R.id.AllCategories);
+        recyclerView2 = findViewById(R.id.AllCategories);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView2.setLayoutManager(new LinearLayoutManager(this,RecyclerView.HORIZONTAL,false));
 
-        Category.ReadCategories(new Category.CategoriesStatus() {
-            @Override
-            public void isChanged() {
-            }
-            @Override
-            public void isLoaded(ArrayList<Category> AllCategories) {
-                Menu.this.AllCategories = Category.OrderCategories(AllCategories);
-                CustomAdapter adapter = new CustomAdapter();
-                CustomAdapter adapter2 = new CustomAdapter(2);
-                recyclerView.setAdapter(adapter);
-                recyclerView2.setAdapter(adapter2);
-
-                progressBar.setVisibility(View.INVISIBLE);
-                VMenu.setVisibility(View.VISIBLE);
-            }
-        });
+        Refresh();
 
         ImageView btn=findViewById(R.id.AddNC);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PopUpCategory(-1);
+            }
+        });
+    }
+    public void Refresh(){
+        Category.ReadCategories(new Category.CategoriesStatus() {
+            @Override
+            public void isLoaded(ArrayList<Category> allCategories) {
+                AllCategories = Category.OrderCategories(allCategories);
+                adapter = new CustomAdapter();
+                adapter2 = new CustomAdapter(2);
+                recyclerView.setAdapter(adapter);
+                recyclerView2.setAdapter(adapter2);
+                progressBar.setVisibility(View.INVISIBLE);
+                VMenu.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -111,15 +117,34 @@ public class Menu extends AppCompatActivity {
             public void onClick(View v) {
                 String CategoryName=DialogCategoryName.getText().toString();
                 if(! CategoryName.isEmpty()){
-                    if(categoryIndex!=-1) Category.EditCategoryName(AllCategories.get(categoryIndex).getId(),CategoryName);
-                    else Category.AddCategory(CategoryName,AllCategories.size());
                     dialog.dismiss();
+                    if(categoryIndex!=-1) Category.EditCategoryName(AllCategories.get(categoryIndex).getId(), CategoryName, new Category.CategoriesStatusC() {
+                        @Override
+                        public void onDataChange() {
+                            AllCategories.get(categoryIndex).setName(CategoryName);
+                            adapter.notifyItemChanged(categoryIndex);
+                            adapter2.notifyItemChanged(categoryIndex);
+                        }
+                    });
+                    else{
+                        Category category=new Category(CategoryName, AllCategories.size(),new ArrayList<Option>());
+                        Category.AddCategory(category, new Category.CategoriesStatusC() {
+                            @Override
+                            public void onDataChange() {
+                                AllCategories.add(category);
+                                adapter.notifyItemInserted(AllCategories.size());
+                                adapter.notifyItemRangeChanged(AllCategories.size(), AllCategories.size());
+                                adapter2.notifyItemInserted(AllCategories.size());
+                                adapter2.notifyItemRangeChanged(AllCategories.size(), AllCategories.size());
+                            }
+                        });
+                    }
                 }
             }
         });
     }
 
-    public void PopUpOption(int categoryIndex,int position){
+    public void PopUpOption(int categoryIndex,int position, PopUpOptionC popUpOptionC){
         alertDialog=new AlertDialog.Builder(this);
         view=getLayoutInflater().inflate(R.layout.alert_dialog_option,null);
 
@@ -153,6 +178,7 @@ public class Menu extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 if(!DialogOptionName.getText().toString().isEmpty() && !DialogOptionPrice.getText().toString().isEmpty() && !DialogOptionDescription.getText().toString().isEmpty()){
+                    dialog.dismiss();
                     option.setName(DialogOptionName.getText().toString());
                     option.setPrice(Integer.parseInt(DialogOptionPrice.getText().toString()));
                     option.setDescription(DialogOptionDescription.getText().toString());
@@ -160,11 +186,12 @@ public class Menu extends AppCompatActivity {
                     if(position!=-1){
                         option.setId(AllCategories.get(categoryIndex).getAllOptions().get(position).getId());
                         Option.EditOption(AllCategories.get(categoryIndex).getId(),option);
+                        popUpOptionC.btnClicked(option);
                     }
                     else {
                         Option.AddOption(AllCategories.get(categoryIndex).getId(),option);
+                        popUpOptionC.btnClicked(option);
                     }
-                    dialog.dismiss();
                 }
             }
         });
@@ -317,7 +344,7 @@ public class Menu extends AppCompatActivity {
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             View view0 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_category, parent, false);
-            View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_option_, parent, false);
+            View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_option, parent, false);
             View view2 = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_list_category, parent, false);
 
             switch (ViewType){
@@ -354,10 +381,21 @@ public class Menu extends AppCompatActivity {
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
                                 case R.id.Menu_Edit:
-                                    PopUpOption(CategoryIndex,position);
+                                    PopUpOption(CategoryIndex, position, new PopUpOptionC() {
+                                        @Override
+                                        public void btnClicked(Option option) {
+                                            AllCategories.get(CategoryIndex).getAllOptions().set(position,option);
+                                            notifyItemChanged(position);
+                                        }
+                                    });
                                     break;
                                 case R.id.Menu_Delete:
                                     Option.DeleteOption(AllCategories.get(CategoryIndex).getId(),AllCategories.get(CategoryIndex).getAllOptions().get(position));
+
+                                    AllCategories.get(CategoryIndex).getAllOptions().remove(position);
+                                    notifyItemRemoved(position);
+                                    notifyItemRangeChanged(position, AllCategories.size());
+
                                     break;
                             }
                             return false;
@@ -383,6 +421,10 @@ public class Menu extends AppCompatActivity {
 
                     viewHolder0.getToolbar().getMenu().clear();
                     viewHolder0.getToolbar().inflateMenu(R.menu.toolbar_category);
+
+                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
+                    CustomAdapter adapterO = new CustomAdapter(1,position);
+                    viewHolder0.getCategoryOptions().setAdapter(adapterO);
                     viewHolder0.getToolbar().setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
                         @Override
                         public boolean onMenuItemClick(MenuItem item) {
@@ -391,21 +433,31 @@ public class Menu extends AppCompatActivity {
                                     PopUpCategory(position);
                                     break;
                                 case R.id.Menu_Add_New_Option:
-                                    PopUpOption(position,-1);
+                                    PopUpOption(position, -1, new PopUpOptionC() {
+                                        @Override
+                                        public void btnClicked(Option option) {
+                                            AllCategories.get(CategoryIndex).getAllOptions().add(option);
+                                            adapterO.notifyItemInserted(AllCategories.get(CategoryIndex).getAllOptions().size());
+                                            adapterO.notifyItemRangeChanged(AllCategories.get(CategoryIndex).getAllOptions().size(),AllCategories.get(CategoryIndex).getAllOptions().size());
+                                        }
+                                    });
                                     break;
                                 case R.id.Menu_Delete:
-                                    Category.DeleteCategory(AllCategories.get(position));
+                                    Category.DeleteCategory(AllCategories, position, new Category.CategoriesStatusC() {
+                                        @Override
+                                        public void onDataChange() {
+                                            AllCategories.remove(position);
+                                            notifyItemRemoved(position);
+                                            notifyItemRangeChanged(position, AllCategories.size());
+                                            adapter2.notifyItemRemoved(position);
+                                            adapter2.notifyItemRangeChanged(position, AllCategories.size());
+                                        }
+                                    });
                                     break;
                             }
                             return false;
                         }
                     });
-
-
-                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
-                    CustomAdapter adapterO = new CustomAdapter(1,position);
-                    viewHolder0.getCategoryOptions().setAdapter(adapterO);
-
                     break;
             }
 
@@ -423,5 +475,3 @@ public class Menu extends AppCompatActivity {
     }
 
 }
-
-

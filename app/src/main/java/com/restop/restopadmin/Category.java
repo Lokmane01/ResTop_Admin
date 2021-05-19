@@ -18,14 +18,22 @@ public class Category {
     private int Index;
     private ArrayList<Option> AllOptions;
     interface CategoriesStatus{
-        void isChanged();
-        void isLoaded(ArrayList<Category> AllCategories);
+        void isLoaded(ArrayList<Category> allCategories);
+    }
+
+    interface CategoriesStatusC{
+        void onDataChange();
     }
 
     public Category() {
     }
     public Category(String name, ArrayList<Option> allOptions) {
         Name = name;
+        AllOptions = allOptions;
+    }
+    public Category(String name, int index, ArrayList<Option> allOptions) {
+        Name = name;
+        Index = index;
         AllOptions = allOptions;
     }
     public Category(String id, String name, int index, ArrayList<Option> allOptions) {
@@ -67,53 +75,61 @@ public class Category {
         final ArrayList<Category> AllCategories = new ArrayList<>();
 
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("Menu");
-        ref.addValueEventListener(new ValueEventListener() {
+        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                categoriesStatus.isChanged();
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                if(task.isSuccessful()){
+                    AllCategories.clear();
 
-                AllCategories.clear();
-                for (DataSnapshot ds : snapshot.getChildren()) {
-                    String name = ds.child("name").getValue(String.class);
-                    int index=index = ds.child("index").getValue(int.class);
+                    for (DataSnapshot ds : task.getResult().getChildren()) {
+                        String name = ds.child("name").getValue(String.class);
+                        int index=ds.child("index").getValue(int.class);
 
-                    if (ds.child("All").exists()) {
-                        int finalIndex = index;
-                        Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
-                            @Override
-                            public void isLoaded(ArrayList<Option> AllOptions) {
-                                AllCategories.add(new Category(ds.getKey(), name, finalIndex, AllOptions));
-                                if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
-                            }
-                        });
-                    }else{
-                        AllCategories.add(new Category(ds.getKey(), name, index, new ArrayList<>()));
-                        if (snapshot.getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
+                        if (ds.child("All").exists()) {
+                            int finalIndex = index;
+                            Option.ReadOptions(ds.getKey(), new Option.OptionsStatus() {
+                                @Override
+                                public void isLoaded(ArrayList<Option> AllOptions) {
+                                    AllCategories.add(new Category(ds.getKey(), name, finalIndex, AllOptions));
+                                    if (task.getResult().getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
+                                }
+                            });
+                        }else{
+                            AllCategories.add(new Category(ds.getKey(), name, index, new ArrayList<>()));
+                            if (task.getResult().getChildrenCount() == AllCategories.size()) categoriesStatus.isLoaded(AllCategories);
+                        }
                     }
-                }
-                if(!snapshot.hasChildren()) categoriesStatus.isLoaded(AllCategories);
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
+                    if(!task.getResult().hasChildren()) categoriesStatus.isLoaded(AllCategories);}
             }
         });
     }
 
-    public static void AddCategory(String name, int index){
+    public static void AddCategory(Category category, CategoriesStatusC categoriesStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push();
-        ref.setValue(new Category(ref.getKey(),name,index,null));
+        category.setId(ref.getKey());
+        ref.setValue(category);
+        categoriesStatusC.onDataChange();
     }
 
-    public static void EditCategoryName(String id,String name){
+    public static void EditCategoryName(String id,String name, CategoriesStatusC categoriesStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("name");
         ref.setValue(name);
+        categoriesStatusC.onDataChange();
     }
 
-    public static void DeleteCategory(Category category){
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(category.getId());
-        for (int i=0;i<category.getAllOptions().size();i++) Option.DeleteOption(category.getId(),category.getAllOptions().get(i));
+    public static void EditIndex(String id,int index){
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("index");
+        ref.setValue(index);
+    }
+
+    public static void DeleteCategory(ArrayList<Category> allCategories,int index, CategoriesStatusC categoriesStatusC){
+        for(int i=index+1;i<allCategories.size();i++) EditIndex(allCategories.get(i).getId(),i-1);
+
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(allCategories.get(index).getId());
+        for (int i=0;i<allCategories.get(index).getAllOptions().size();i++) Option.DeleteOption(allCategories.get(index).getId(),allCategories.get(index).getAllOptions().get(i));
         ref.removeValue();
+
+        categoriesStatusC.onDataChange();
     }
 
     public static ArrayList<Category> OrderCategories(ArrayList<Category> allCategories){

@@ -95,18 +95,16 @@ public class Option {
     public static void ReadOptions(String id,OptionsStatus optionsStatus) {
         ArrayList<Option> AllOptions = new ArrayList<>();
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All");
-        ref.addValueEventListener(new ValueEventListener() {
+        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                for (DataSnapshot ds:snapshot.getChildren()) {
-                    Option o=ds.getValue(Option.class);
-                    AllOptions.add(o);
-                    if (snapshot.getChildrenCount()==AllOptions.size()) optionsStatus.isLoaded(AllOptions);
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                if(task.isSuccessful()){
+                    for (DataSnapshot ds:task.getResult().getChildren()) {
+                        Option o=ds.getValue(Option.class);
+                        AllOptions.add(o);
+                        if (task.getResult().getChildrenCount()==AllOptions.size()) optionsStatus.isLoaded(AllOptions);
+                    }
                 }
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
             }
         });
     }
