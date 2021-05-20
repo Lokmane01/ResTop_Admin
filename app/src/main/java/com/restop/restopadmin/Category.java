@@ -107,8 +107,12 @@ public class Category {
     public static void AddCategory(Category category, CategoriesStatusC categoriesStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").push();
         category.setId(ref.getKey());
-        ref.setValue(category);
-        categoriesStatusC.onDataChange();
+        ref.setValue(category).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) categoriesStatusC.onDataChange();
+            }
+        });
     }
 
     public static void EditCategoryName(String id,String name, CategoriesStatusC categoriesStatusC){
@@ -132,19 +136,26 @@ public class Category {
     }
 
     public static void DeleteCategory(ArrayList<Category> allCategories,int index, CategoriesStatusC categoriesStatusC){
-        int k=0;
-        for(int i=index+1;i<allCategories.size();i++) EditIndex(allCategories.get(i).getId(), i - 1, new CategoriesStatusC() {
+        final int[] k = {0};
+        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(allCategories.get(index).getId());
+        for (int i=0;i<allCategories.get(index).getAllOptions().size();i++) Option.DeleteOption(allCategories.get(index).getId(), allCategories.get(index).getAllOptions().get(i), new Option.OptionsStatusC() {
             @Override
             public void onDataChange() {
-
+                k[0]++;
+                if(k[0] ==allCategories.get(index).getAllOptions().size()) ref.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+                        if (index+1==allCategories.size())   categoriesStatusC.onDataChange();
+                        else for(int i=index+1;i<allCategories.size();i++) EditIndex(allCategories.get(i).getId(), i - 1, new CategoriesStatusC() {
+                            @Override
+                            public void onDataChange() {
+                                categoriesStatusC.onDataChange();
+                            }
+                        });
+                    }
+                });
             }
         });
-
-        DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(allCategories.get(index).getId());
-        for (int i=0;i<allCategories.get(index).getAllOptions().size();i++) Option.DeleteOption(allCategories.get(index).getId(),allCategories.get(index).getAllOptions().get(i));
-        ref.removeValue();
-
-        categoriesStatusC.onDataChange();
     }
 
     public static ArrayList<Category> OrderCategories(ArrayList<Category> allCategories){

@@ -108,6 +108,7 @@ public class Menu extends AppCompatActivity {
         if(categoryIndex!=-1){
             DialogTitle.setText("Edit category name");
             DialogBtn.setText("Edit category name");
+            DialogCategoryName.setText(AllCategories.get(categoryIndex).getName());
         }
         alertDialog.setView(view);
         dialog=alertDialog.create();
@@ -185,12 +186,21 @@ public class Menu extends AppCompatActivity {
 
                     if(position!=-1){
                         option.setId(AllCategories.get(categoryIndex).getAllOptions().get(position).getId());
-                        Option.EditOption(AllCategories.get(categoryIndex).getId(),option);
+                        Option.EditOption(AllCategories.get(categoryIndex).getId(), option, new Option.OptionsStatusC() {
+                            @Override
+                            public void onDataChange() {
+                                popUpOptionC.btnClicked(option);
+                            }
+                        });
                     }
                     else {
-                        Option.AddOption(AllCategories.get(categoryIndex).getId(),option);
+                        Option.AddOption(AllCategories.get(categoryIndex).getId(), option, new Option.OptionsStatusC() {
+                            @Override
+                            public void onDataChange() {
+                                popUpOptionC.btnClicked(option);
+                            }
+                        });
                     }
-                    popUpOptionC.btnClicked(option);
                 }
             }
         });
@@ -389,12 +399,14 @@ public class Menu extends AppCompatActivity {
                                     });
                                     break;
                                 case R.id.Delete:
-                                    Option.DeleteOption(AllCategories.get(CategoryIndex).getId(),AllCategories.get(CategoryIndex).getAllOptions().get(position));
-
-                                    AllCategories.get(CategoryIndex).getAllOptions().remove(position);
-                                    notifyItemRemoved(position);
-                                    notifyItemRangeChanged(position, AllCategories.get(CategoryIndex).getAllOptions().size()-position);
-
+                                    Option.DeleteOption(AllCategories.get(CategoryIndex).getId(), AllCategories.get(CategoryIndex).getAllOptions().get(position), new Option.OptionsStatusC() {
+                                        @Override
+                                        public void onDataChange() {
+                                            AllCategories.get(CategoryIndex).getAllOptions().remove(position);
+                                            notifyItemRemoved(position);
+                                            notifyItemRangeChanged(position, AllCategories.get(CategoryIndex).getAllOptions().size()-position);
+                                        }
+                                    });
                                     break;
                             }
                             return false;

@@ -29,6 +29,9 @@ public class Option {
     interface OptionsStatus{
         void isLoaded(ArrayList<Option> AllOptions);
     }
+    interface OptionsStatusC{
+        void onDataChange();
+    }
     interface ImgStatus{
         void isLoaded(Bitmap img);
     }
@@ -126,20 +129,35 @@ public class Option {
         });
     }
 
-    public static void AddOption(String id,Option option){
+    public static void AddOption(String id,Option option, OptionsStatusC optionsStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").push();
         option.setId(ref.getKey());
-        ref.setValue(option);
+        ref.setValue(option).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) optionsStatusC.onDataChange();
+            }
+        });
     }
 
-    public static void EditOption(String id,Option option){
+    public static void EditOption(String id,Option option, OptionsStatusC optionsStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(option.getId());
-        ref.setValue(option);
+        ref.setValue(option).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) optionsStatusC.onDataChange();
+            }
+        });
     }
 
-    public static void DeleteOption(String id,Option option){
+    public static void DeleteOption(String id,Option option, OptionsStatusC optionsStatusC){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("Menu").child(id).child("All").child(option.getId());
-        ref.removeValue();
+        ref.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) optionsStatusC.onDataChange();
+            }
+        });
         if(!option.getImgName().equals("default.jpg")) {
             String ImgPath = "Menu/" + option.getImgName();
             FirebaseStorage.getInstance().getReference().child(ImgPath).delete();
