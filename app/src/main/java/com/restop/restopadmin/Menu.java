@@ -11,6 +11,8 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -112,6 +114,7 @@ public class Menu extends AppCompatActivity {
         }
         alertDialog.setView(view);
         dialog=alertDialog.create();
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         dialog.show();
         DialogBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -174,6 +177,7 @@ public class Menu extends AppCompatActivity {
         alertDialog.setView(view);
         dialog=alertDialog.create();
         dialog.show();
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
         DialogBtn.setOnClickListener(new View.OnClickListener() {
             @Override

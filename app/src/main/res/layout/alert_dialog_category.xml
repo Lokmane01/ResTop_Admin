@@ -9,8 +9,7 @@
     android:paddingTop="16dp"
     android:paddingRight="32dp"
     android:paddingBottom="16dp"
-    android:background="@color/white"
-    android:backgroundTint="@color/white">
+    android:background="@drawable/bg_alert">
 
     <TextView
         android:id="@+id/dialog_title"
