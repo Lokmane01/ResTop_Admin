@@ -27,9 +27,7 @@
             android:layout_marginRight="-16dp"
             android:id="@+id/ToolBar"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:theme="@style/c_toolbar"
-            app:popupTheme="@style/c_toolbar_">
+            android:layout_height="match_parent">
         </androidx.appcompat.widget.Toolbar>
 
     </LinearLayout>
