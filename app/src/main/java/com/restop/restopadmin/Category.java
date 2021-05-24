@@ -42,6 +42,11 @@ public class Category {
         Index = index;
         AllOptions = allOptions;
     }
+    public Category(String id, String name, int index) {
+        Id = id;
+        Name = name;
+        Index = index;
+    }
 
     public String getId() {
         return Id;

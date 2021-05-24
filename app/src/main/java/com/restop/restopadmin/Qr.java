@@ -8,10 +8,41 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
+
 public class Qr {
     private String Id;
     private int Price;
     private int Status;
+    private ArrayList<qrOption> Options;
+
+    static class qrOption extends Option{
+        private Boolean Select;
+        public qrOption(String id, String name, int price, String imgName, String description,Boolean select) {
+            super(id, name, price, imgName, description);
+            Select=select;
+        }
+        public Boolean getSelect() {
+            return Select;
+        }
+        public void setSelect(Boolean select) {
+            Select = select;
+        }
+    }
+    static class qrCategory extends Category{
+        public ArrayList<qrOption> AllqrOptions;
+
+        public qrCategory(String id, String name, int index) {
+            super(id, name, index);
+        }
+        public ArrayList<qrOption> getAllqrOptions() {
+            return AllqrOptions;
+        }
+
+        public void setAllqrOptions(ArrayList<qrOption> allqrOptions) {
+            AllqrOptions = allqrOptions;
+        }
+    }
 
     interface QrCode{
         void isQrChanged(Qr qr);
@@ -23,6 +54,11 @@ public class Qr {
         Id = id;
         Price = price;
         Status = status;
+    }
+    public Qr(int price, int status, ArrayList<qrOption> options) {
+        Price = price;
+        Status = status;
+        Options = options;
     }
 
     public String getId() {
@@ -49,11 +85,20 @@ public class Qr {
         Status = status;
     }
 
-    public void AddQr(Qr qr){
+    public ArrayList<qrOption> getOptions() {
+        return Options;
+    }
+
+    public void setOptions(ArrayList<qrOption> options) {
+        Options = options;
+    }
+
+    public static void AddQr(Qr qr){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").push();
+        qr.setId(ref.getKey());
         ref.setValue(qr);
     }
-    public void isQrChanged(String id,QrCode qrCode){
+    public static void isQrChanged(String id,QrCode qrCode){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").child(id);
         ref.addValueEventListener(new ValueEventListener() {
             @Override

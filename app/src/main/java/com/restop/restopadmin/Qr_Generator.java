@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
@@ -25,29 +26,19 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.MultiFormatWriter;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
 
 import java.util.ArrayList;
 
 public class Qr_Generator extends AppCompatActivity {
-    ArrayList<Category> AllCategories;
+    ArrayList<Qr.qrCategory> AllCategories;
     CustomAdapter adapter;
     RecyclerView recyclerView;
     ProgressBar progressBar;
     LinearLayout VMenu;
-
-    class qrOption extends Option{
-        public qrOption(String id, String name, int price, String imgName, String description,Boolean select) {
-            super(id, name, price, imgName, description);
-            Select=select;
-        }
-        private Boolean Select;
-        public Boolean getSelect() {
-            return Select;
-        }
-        public void setSelect(Boolean select) {
-            Select = select;
-        }
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,22 +79,49 @@ public class Qr_Generator extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
+
+
+        Button QRbtn=findViewById(R.id.QR_btn);
+        QRbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ArrayList<Qr.qrOption> os=new ArrayList<>();
+
+                for (int i=0;i<AllCategories.size();i++)
+                    for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
+                        if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()) os.add(AllCategories.get(i).getAllqrOptions().get(j));
+                Qr.AddQr(new Qr(r(),0,os));
+            }
+        });
     }
 
+    public int r(){
+        TextView Total=findViewById(R.id.total);
+        int T=0;
+
+        for (int i=0;i<AllCategories.size();i++)
+            for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
+                if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()) T+=AllCategories.get(i).getAllqrOptions().get(j).getPrice();
+        Total.setText("Total: "+String.valueOf(T));
+
+        return T;
+    }
     public void Refresh(){
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isLoaded(ArrayList<Category> allCategories) {
                 ArrayList<Category> all=Category.OrderCategories(allCategories);
-                ArrayList<qrOption> allO;
+                AllCategories=new ArrayList<>();
+                ArrayList<Qr.qrOption> allO;
                 Option o;
                 for (int i=0;i<all.size();i++){
-                    AllCategories.add(all.get(i));
+                    AllCategories.add(new Qr.qrCategory(all.get(i).getId(),all.get(i).getName(),all.get(i).getIndex()));
                     allO=new ArrayList<>();
                     for (int j=0;j<all.get(i).getAllOptions().size();j++){
-                        o=new qrOption(all.get(i).getAllOptions().get(j);
-                        allO.add());
+                        o=all.get(i).getAllOptions().get(j);
+                        allO.add(new Qr.qrOption(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription(),false));
                     }
+                    AllCategories.get(i).setAllqrOptions(allO);
                 }
 
 
@@ -114,6 +132,64 @@ public class Qr_Generator extends AppCompatActivity {
             }
         });
     }
+
+
+
+    public void G_QR(String id){
+        if (id=="") id="0";
+        String s=id;
+        ImageView img=findViewById(R.id.QR_img);
+        try {
+            img.setImageBitmap(encodeAsBitmap(id));
+        } catch (WriterException e) {
+            e.printStackTrace();
+        }
+        /*
+        qr_s.setText("Waiting");
+        ref.child(QR.getCode()).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                int status=snapshot.child("status").getValue(int.class);
+                if(status==0){
+                    qr_s.setText("Waiting");
+                }else if(status==1){
+                    qr_s.setText("Points added successfully");
+                }else if(status==2){
+                    qr_s.setText("Payment was successful");
+                }else if(status==3){
+                    qr_s.setText("Not enough points");
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
+        });
+        */
+    }
+
+
+    Bitmap encodeAsBitmap(String str) throws WriterException {
+        BitMatrix result;
+        try {
+            result = new MultiFormatWriter().encode(str,
+                    BarcodeFormat.QR_CODE, 512, 512, null);
+        } catch (IllegalArgumentException iae) {
+            return null;
+        }
+        int w = result.getWidth();
+        int h = result.getHeight();
+        int[] pixels = new int[w * h];
+        for (int y = 0; y < h; y++) {
+            int offset = y * w;
+            for (int x = 0; x < w; x++) {
+                pixels[offset + x] = result.get(x, y) ? getResources().getColor(R.color.black) : getResources().getColor(R.color.white);
+            }
+        }
+        Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        bitmap.setPixels(pixels, 0, 512, 0, 0, w, h);
+        return bitmap;
+    }
+
 
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private int ViewType=0;
@@ -182,14 +258,15 @@ public class Qr_Generator extends AppCompatActivity {
             switch (ViewType) {
                 case 1:
                     CustomAdapter.ViewHolder1 viewHolder1=(CustomAdapter.ViewHolder1) Holder;
-                    viewHolder1.getOptionName().setText(AllCategories.get(CategoryIndex).getAllOptions().get(position).getName());
-                    String price = AllCategories.get(CategoryIndex).getAllOptions().get(position).getPrice() +" DZD";
+                    viewHolder1.getOptionName().setText(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getName());
+                    String price = AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getPrice() +" DZD";
                     viewHolder1.getOptionPrice().setText(price);
 
                     viewHolder1.getOptionSelect().setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                         @Override
                         public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-
+                            AllCategories.get(CategoryIndex).getAllqrOptions().get(position).setSelect(isChecked);
+                            r();
                         }
                     });
 
@@ -210,7 +287,7 @@ public class Qr_Generator extends AppCompatActivity {
         public int getItemCount() {
             switch (ViewType){
                 case 1:
-                    return AllCategories.get(CategoryIndex).getAllOptions().size();
+                    return AllCategories.get(CategoryIndex).getAllqrOptions().size();
                 default:
                     return AllCategories.size();
             }

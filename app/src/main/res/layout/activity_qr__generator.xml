@@ -69,6 +69,36 @@
             android:paddingRight="8dp"/>
 
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="center"
+                android:textSize="18dp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:text="total 0 Dzd"
+                android:id="@+id/total"/>
+            <Button
+                android:id="@+id/QR_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:textSize="18dp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:text="Generate QR"/>
+            <ImageView
+                android:id="@+id/QR_img"
+                android:layout_width="124dp"
+                android:layout_height="124dp"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 
