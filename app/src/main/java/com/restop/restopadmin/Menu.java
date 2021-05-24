@@ -73,6 +73,17 @@ public class Menu extends AppCompatActivity {
         setContentView(R.layout.activity_menu);
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
+        LinearLayout qr=findViewById(R.id.nQR_generator);
+        qr.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(Menu.this,Qr_Generator.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+
 
         progressBar=findViewById(R.id.progressBar);
         VMenu=findViewById(R.id.VMenu);
