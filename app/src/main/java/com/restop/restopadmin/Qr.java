@@ -45,7 +45,7 @@ public class Qr {
     }
 
     interface QrCode{
-        void isQrChanged(Qr qr);
+        void isQrChanged(int status);
     }
 
     public Qr() {
@@ -104,7 +104,7 @@ public class Qr {
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                qrCode.isQrChanged(snapshot.getValue(Qr.class));
+                qrCode.isQrChanged(snapshot.child("status").getValue(int.class));
             }
             @Override
             public void onCancelled(@NonNull DatabaseError error) {

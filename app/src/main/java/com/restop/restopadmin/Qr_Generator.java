@@ -2,20 +2,22 @@ package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.transition.AutoTransition;
+import android.transition.Slide;
+import android.transition.TransitionManager;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -38,7 +40,11 @@ public class Qr_Generator extends AppCompatActivity {
     CustomAdapter adapter;
     RecyclerView recyclerView;
     ProgressBar progressBar;
+    LinearLayout QrMenuL;
+    LinearLayout VQR;
     LinearLayout VMenu;
+
+    TextView Qrstatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,30 +61,16 @@ public class Qr_Generator extends AppCompatActivity {
             }
         });
         progressBar=findViewById(R.id.progressBar);
-        VMenu=findViewById(R.id.VMenu_);
+        QrMenuL=findViewById(R.id.QrMenuL);
+        VMenu=findViewById(R.id.VMenu);
+        VQR=findViewById(R.id.VQR);
 
-        recyclerView = findViewById(R.id.Menu);
+        Qrstatus=findViewById(R.id.QR_status);
+
+        recyclerView = findViewById(R.id.QRMenu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        final Boolean[] c = {false};
-        DatabaseReference connectedRef = FirebaseDatabase.getInstance().getReference(".info/connected");
-        connectedRef.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                boolean connected = snapshot.getValue(Boolean.class);
-                if (connected && !c[0]) {
-                    Refresh();
-                    c[0] =true;
-                } else {
-                    progressBar.setVisibility(View.VISIBLE);
-                    VMenu.setVisibility(View.INVISIBLE);
-                    c[0]=false;
-                }
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-            }
-        });
+
 
         CheckBox PWP=findViewById(R.id.PWP);
 
@@ -95,9 +87,61 @@ public class Qr_Generator extends AppCompatActivity {
                             os.add(new Option(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription()));
                         }
                 if(os.size()>0) {
-                    if (PWP.isChecked()) G_QR(Qr.AddQr(new Qr(r(), 1, os)));
-                    else G_QR(Qr.AddQr(new Qr(r(), 0, os)));
+                    String Id;
+                    if (PWP.isChecked()) Id=Id=Qr.AddQr(new Qr(r(), 0, os));
+                    else Id=Qr.AddQr(new Qr(r(), 0, os));
+                    G_QR(Id);
+
+                    VQR.setVisibility(View.VISIBLE);
+                    VMenu.setVisibility(View.GONE);
+
+                    Qr.isQrChanged(Id, new Qr.QrCode() {
+                        @Override
+                        public void isQrChanged(int status) {
+                            if(status==0 || status==1){
+                                Qrstatus.setText("Waiting");
+                            }else if(status==2){
+                                Qrstatus.setText("Points added successfully");
+                            }else if(status==3){
+                                Qrstatus.setText("Payment was successful");
+                            }else if(status==4){
+                                Qrstatus.setText("Not enough points");
+                            }
+                        }
+                    });
                 }
+            }
+        });
+        Button GNQR=findViewById(R.id.GNQR);
+        GNQR.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                VQR.setVisibility(View.GONE);
+                VMenu.setVisibility(View.VISIBLE);
+
+                progressBar.setVisibility(View.VISIBLE);
+                QrMenuL.setVisibility(View.INVISIBLE);
+                Refresh();
+            }
+        });
+
+
+        Refresh();
+        final Boolean[] c = {true};
+        DatabaseReference connectedRef = FirebaseDatabase.getInstance().getReference(".info/connected");
+        connectedRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                boolean connected = snapshot.getValue(Boolean.class);
+                if (connected && !c[0]) {
+                    Refresh();
+                    c[0] =true;
+                } else {
+                    c[0]=false;
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
             }
         });
     }
@@ -134,8 +178,9 @@ public class Qr_Generator extends AppCompatActivity {
 
                 adapter = new CustomAdapter();
                 recyclerView.setAdapter(adapter);
+
                 progressBar.setVisibility(View.INVISIBLE);
-                VMenu.setVisibility(View.VISIBLE);
+                QrMenuL.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -151,27 +196,6 @@ public class Qr_Generator extends AppCompatActivity {
         } catch (WriterException e) {
             e.printStackTrace();
         }
-        /*
-        qr_s.setText("Waiting");
-        ref.child(QR.getCode()).addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                int status=snapshot.child("status").getValue(int.class);
-                if(status==0){
-                    qr_s.setText("Waiting");
-                }else if(status==1){
-                    qr_s.setText("Points added successfully");
-                }else if(status==2){
-                    qr_s.setText("Payment was successful");
-                }else if(status==3){
-                    qr_s.setText("Not enough points");
-                }
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-            }
-        });
-        */
     }
 
 
@@ -203,18 +227,24 @@ public class Qr_Generator extends AppCompatActivity {
         private int CategoryIndex;
 
         public class ViewHolder0 extends RecyclerView.ViewHolder {
+            private final LinearLayout vCategory;
             private final TextView CategoryName;
             private final RecyclerView CategoryOptions;
+            private final ImageButton CategoryShowOptions;
 
             public ViewHolder0(View view) {
                 super(view);
 
                 CategoryName = view.findViewById(R.id.CategoryName);
                 CategoryOptions = view.findViewById(R.id.CategoryOptions);
+                CategoryShowOptions=view.findViewById(R.id.CategoryShowOptions);
+                vCategory=view.findViewById(R.id.vCategory);
             }
 
             public RecyclerView getCategoryOptions() { return CategoryOptions;    }
             public TextView getCategoryName() {  return CategoryName;  }
+            public ImageButton getCategoryShowOptions() {  return CategoryShowOptions;  }
+            public LinearLayout getvCategory() {  return vCategory;  }
         }
 
         public class ViewHolder1 extends RecyclerView.ViewHolder {
@@ -281,6 +311,23 @@ public class Qr_Generator extends AppCompatActivity {
                 default:
                     CustomAdapter.ViewHolder0 viewHolder0=(CustomAdapter.ViewHolder0) Holder;
                     viewHolder0.getCategoryName().setText(AllCategories.get(position).getName());
+                    viewHolder0.getCategoryShowOptions().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            AutoTransition autoTransition = new AutoTransition();
+                            autoTransition.setDuration(10);
+                            TransitionManager.beginDelayedTransition(viewHolder0.getvCategory(),autoTransition);
+
+                            if(viewHolder0.getCategoryOptions().getVisibility()==View.GONE){
+                                viewHolder0.getCategoryOptions().setVisibility(View.VISIBLE);
+                                viewHolder0.getCategoryShowOptions().setImageDrawable(getDrawable(R.drawable.ic_baseline_keyboard_arrow_up));
+                            }
+                            else{
+                                viewHolder0.getCategoryOptions().setVisibility(View.GONE);
+                                viewHolder0.getCategoryShowOptions().setImageDrawable(getDrawable(R.drawable.ic_baseline_keyboard_arrow_down));
+                            }
+                        }
+                    });
 
                     viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Qr_Generator.this));
                     CustomAdapter adapterO = new CustomAdapter(1,position);

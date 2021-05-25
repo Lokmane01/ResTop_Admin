@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:id="@+id/vCategory">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,9 +22,16 @@
             android:textColor="@color/primaryColor"
             android:textSize="18dp"
             android:textStyle="bold"/>
+        <ImageButton
+            android:id="@+id/CategoryShowOptions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#f3f4f8"
+            android:src="@drawable/ic_baseline_keyboard_arrow_down"/>
 
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
+        android:visibility="gone"
         android:id="@+id/CategoryOptions"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>

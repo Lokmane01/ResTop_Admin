@@ -45,6 +45,48 @@
 
 
     <LinearLayout
+        android:visibility="invisible"
+        android:id="@+id/VQR"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintVertical_weight="1"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/VTitle"
+        app:layout_constraintBottom_toTopOf="@id/VNav"
+        android:orientation="vertical"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="16dp"
+        android:gravity="center_horizontal">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scan qr code"
+            android:textSize="24dp"
+            android:textStyle="bold"/>
+        <ImageView
+            android:id="@+id/QR_img"
+            android:layout_width="124dp"
+            android:layout_height="124dp"
+            android:scaleType="fitXY"
+            android:background="#f7f7f7"/>
+        <TextView
+            android:id="@+id/QR_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="waiting..."
+            android:textSize="16dp"
+            android:textStyle="bold"/>
+        <Button
+            android:id="@+id/GNQR"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="96dp"
+            android:text="Generate new QR"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+    <LinearLayout
         android:visibility="visible"
         android:id="@+id/VMenu"
         android:layout_width="match_parent"
@@ -55,6 +97,7 @@
         app:layout_constraintBottom_toTopOf="@id/VNav"
         android:orientation="vertical"
         android:paddingLeft="8dp"
+        android:paddingRight="8dp"
         android:paddingTop="16dp">
 
         <LinearLayout
@@ -100,15 +143,9 @@
                     android:textStyle="bold"
                     android:textColor="@color/white"
                     android:text="Generate QR"/>
-                <ImageView
-                    android:id="@+id/QR_img"
-                    android:layout_width="124dp"
-                    android:layout_height="124dp"
-                    android:scaleType="fitXY"
-                    android:background="#f7f7f7"/>
         </LinearLayout>
         <LinearLayout
-            android:id="@+id/VMenu_"
+            android:id="@+id/QrMenuL"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
@@ -120,7 +157,7 @@
                 android:textStyle="bold"
                 android:textColor="@color/black"/>
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/Menu"
+                android:id="@+id/QRMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
