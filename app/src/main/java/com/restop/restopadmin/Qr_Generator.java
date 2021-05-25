@@ -43,7 +43,7 @@ public class Qr_Generator extends AppCompatActivity {
     LinearLayout QrMenuL;
     LinearLayout VQR;
     LinearLayout VMenu;
-//5232
+
     TextView Total;
     TextView Qrstatus;
 
