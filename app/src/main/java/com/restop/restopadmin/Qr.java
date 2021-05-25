@@ -14,7 +14,7 @@ public class Qr {
     private String Id;
     private int Price;
     private int Status;
-    private ArrayList<qrOption> Options;
+    private ArrayList<Option> Options;
 
     static class qrOption extends Option{
         private Boolean Select;
@@ -55,7 +55,7 @@ public class Qr {
         Price = price;
         Status = status;
     }
-    public Qr(int price, int status, ArrayList<qrOption> options) {
+    public Qr(int price, int status, ArrayList<Option> options) {
         Price = price;
         Status = status;
         Options = options;
@@ -85,18 +85,19 @@ public class Qr {
         Status = status;
     }
 
-    public ArrayList<qrOption> getOptions() {
+    public ArrayList<Option> getOptions() {
         return Options;
     }
 
-    public void setOptions(ArrayList<qrOption> options) {
+    public void setOptions(ArrayList<Option> options) {
         Options = options;
     }
 
-    public static void AddQr(Qr qr){
+    public static String AddQr(Qr qr){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").push();
         qr.setId(ref.getKey());
         ref.setValue(qr);
+        return ref.getKey();
     }
     public static void isQrChanged(String id,QrCode qrCode){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").child(id);

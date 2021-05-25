@@ -16,7 +16,8 @@
         app:layout_constraintBottom_toBottomOf="@+id/VMenu"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="360dp"/>
 
     <LinearLayout
         android:id="@+id/VTitle"
@@ -44,7 +45,7 @@
 
 
     <LinearLayout
-        android:visibility="invisible"
+        android:visibility="visible"
         android:id="@+id/VMenu"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -56,25 +57,12 @@
         android:paddingLeft="8dp"
         android:paddingTop="16dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Menu"
-            android:textColor="@color/black"/>
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/Menu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:paddingRight="8dp"/>
-
-
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="16dp">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="16dp">
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -84,20 +72,65 @@
                 android:textColor="@color/black"
                 android:text="total 0 Dzd"
                 android:id="@+id/total"/>
-            <Button
-                android:id="@+id/QR_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:text="Generate QR"/>
-            <ImageView
-                android:id="@+id/QR_img"
-                android:layout_width="124dp"
-                android:layout_height="124dp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/OptionName"
+                        android:layout_width="0dp"
+                        android:layout_height="24dp"
+                        android:layout_weight="1"
+                        android:textSize="16dp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"
+                        android:text="Pay with points"/>
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/PWP"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/QR_btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="18dp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:text="Generate QR"/>
+                <ImageView
+                    android:id="@+id/QR_img"
+                    android:layout_width="124dp"
+                    android:layout_height="124dp"
+                    android:scaleType="fitXY"
+                    android:background="#f7f7f7"/>
         </LinearLayout>
+        <LinearLayout
+            android:id="@+id/VMenu_"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Menu"
+                android:textSize="24dp"
+                android:textStyle="bold"
+                android:textColor="@color/black"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/Menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingRight="8dp"/>
+        </LinearLayout>
+
+
+
+
+
 
     </LinearLayout>
 

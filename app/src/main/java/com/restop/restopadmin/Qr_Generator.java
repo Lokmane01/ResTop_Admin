@@ -55,7 +55,7 @@ public class Qr_Generator extends AppCompatActivity {
             }
         });
         progressBar=findViewById(R.id.progressBar);
-        VMenu=findViewById(R.id.VMenu);
+        VMenu=findViewById(R.id.VMenu_);
 
         recyclerView = findViewById(R.id.Menu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -80,17 +80,24 @@ public class Qr_Generator extends AppCompatActivity {
             }
         });
 
+        CheckBox PWP=findViewById(R.id.PWP);
 
         Button QRbtn=findViewById(R.id.QR_btn);
         QRbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ArrayList<Qr.qrOption> os=new ArrayList<>();
-
+                ArrayList<Option> os=new ArrayList<>();
+                Qr.qrOption o;
                 for (int i=0;i<AllCategories.size();i++)
                     for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
-                        if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()) os.add(AllCategories.get(i).getAllqrOptions().get(j));
-                Qr.AddQr(new Qr(r(),0,os));
+                        if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()){
+                            o=AllCategories.get(i).getAllqrOptions().get(j);
+                            os.add(new Option(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription()));
+                        }
+                if(os.size()>0) {
+                    if (PWP.isChecked()) G_QR(Qr.AddQr(new Qr(r(), 1, os)));
+                    else G_QR(Qr.AddQr(new Qr(r(), 0, os)));
+                }
             }
         });
     }
@@ -102,7 +109,7 @@ public class Qr_Generator extends AppCompatActivity {
         for (int i=0;i<AllCategories.size();i++)
             for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
                 if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()) T+=AllCategories.get(i).getAllqrOptions().get(j).getPrice();
-        Total.setText("Total: "+String.valueOf(T));
+        Total.setText("Total: "+String.valueOf(T)+" Dzd");
 
         return T;
     }
@@ -172,7 +179,7 @@ public class Qr_Generator extends AppCompatActivity {
         BitMatrix result;
         try {
             result = new MultiFormatWriter().encode(str,
-                    BarcodeFormat.QR_CODE, 512, 512, null);
+                    BarcodeFormat.QR_CODE, 196, 196, null);
         } catch (IllegalArgumentException iae) {
             return null;
         }
@@ -186,7 +193,7 @@ public class Qr_Generator extends AppCompatActivity {
             }
         }
         Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        bitmap.setPixels(pixels, 0, 512, 0, 0, w, h);
+        bitmap.setPixels(pixels, 0, 196, 0, 0, w, h);
         return bitmap;
     }
 
