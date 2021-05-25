@@ -44,6 +44,7 @@ public class Qr_Generator extends AppCompatActivity {
     LinearLayout VQR;
     LinearLayout VMenu;
 
+    TextView Total;
     TextView Qrstatus;
 
     @Override
@@ -99,7 +100,7 @@ public class Qr_Generator extends AppCompatActivity {
                         @Override
                         public void isQrChanged(int status) {
                             if(status==0 || status==1){
-                                Qrstatus.setText("Waiting");
+                                Qrstatus.setText("Waiting...");
                             }else if(status==2){
                                 Qrstatus.setText("Points added successfully");
                             }else if(status==3){
@@ -121,6 +122,7 @@ public class Qr_Generator extends AppCompatActivity {
 
                 progressBar.setVisibility(View.VISIBLE);
                 QrMenuL.setVisibility(View.INVISIBLE);
+                Total.setText("Total: 0 Dzd");
                 Refresh();
             }
         });
@@ -147,7 +149,7 @@ public class Qr_Generator extends AppCompatActivity {
     }
 
     public int r(){
-        TextView Total=findViewById(R.id.total);
+        Total=findViewById(R.id.total);
         int T=0;
 
         for (int i=0;i<AllCategories.size();i++)
@@ -203,7 +205,7 @@ public class Qr_Generator extends AppCompatActivity {
         BitMatrix result;
         try {
             result = new MultiFormatWriter().encode(str,
-                    BarcodeFormat.QR_CODE, 196, 196, null);
+                    BarcodeFormat.QR_CODE, 512, 512, null);
         } catch (IllegalArgumentException iae) {
             return null;
         }
@@ -217,7 +219,7 @@ public class Qr_Generator extends AppCompatActivity {
             }
         }
         Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        bitmap.setPixels(pixels, 0, 196, 0, 0, w, h);
+        bitmap.setPixels(pixels, 0, 512, 0, 0, w, h);
         return bitmap;
     }
 

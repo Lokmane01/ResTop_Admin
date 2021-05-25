@@ -74,7 +74,7 @@
             android:id="@+id/QR_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="waiting..."
+            android:text="Waiting..."
             android:textSize="16dp"
             android:textStyle="bold"/>
         <Button
@@ -113,7 +113,7 @@
                 android:textSize="18dp"
                 android:textStyle="bold"
                 android:textColor="@color/black"
-                android:text="total 0 Dzd"
+                android:text="Total: 0 Dzd"
                 android:id="@+id/total"/>
                 <LinearLayout
                     android:layout_width="match_parent"
