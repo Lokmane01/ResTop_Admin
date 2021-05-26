@@ -16,7 +16,8 @@ public class Qr {
     private String Id;
     private int Price;
     private int Status;
-    private ArrayList<Option> Options;
+    private String UserId;
+    private ArrayList<qrOption> Options;
 
     static class qrOption extends Option{
         private int Quantity;
@@ -62,7 +63,7 @@ public class Qr {
         Price = price;
         Status = status;
     }
-    public Qr(int price, int status, ArrayList<Option> options) {
+    public Qr(int price, int status, ArrayList<qrOption> options) {
         Price = price;
         Status = status;
         Options = options;
@@ -92,11 +93,19 @@ public class Qr {
         Status = status;
     }
 
-    public ArrayList<Option> getOptions() {
+    public String getUserId() {
+        return UserId;
+    }
+
+    public void setUserId(String userId) {
+        UserId = userId;
+    }
+
+    public ArrayList<qrOption> getOptions() {
         return Options;
     }
 
-    public void setOptions(ArrayList<Option> options) {
+    public void setOptions(ArrayList<qrOption> options) {
         Options = options;
     }
 

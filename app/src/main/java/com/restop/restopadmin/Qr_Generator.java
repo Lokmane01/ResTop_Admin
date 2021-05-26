@@ -9,14 +9,12 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.transition.AutoTransition;
-import android.transition.Slide;
 import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -47,10 +45,12 @@ public class Qr_Generator extends AppCompatActivity {
     TextView Total;
     TextView Qrstatus;
 
+    com.google.android.material.radiobutton.MaterialRadioButton PWP;
+    com.google.android.material.radiobutton.MaterialRadioButton EP;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_qr__generator);
+        setContentView(R.layout.activity_qr_generator);
 
         LinearLayout Menu=findViewById(R.id.nMenu);
         Menu.setOnClickListener(new View.OnClickListener() {
@@ -71,56 +71,59 @@ public class Qr_Generator extends AppCompatActivity {
         recyclerView = findViewById(R.id.QRMenu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-
-
-        CheckBox PWP=findViewById(R.id.PWP);
+        Total=findViewById(R.id.total);
+        PWP=findViewById(R.id.PWP);
+        EP=findViewById(R.id.EP);
 
         Button QRbtn=findViewById(R.id.QR_btn);
         QRbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ArrayList<Option> os=new ArrayList<>();
-                Qr.qrOption o;
-                for (int i=0;i<AllCategories.size();i++)
-                    for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
-                        if(AllCategories.get(i).getAllqrOptions().get(j).getQuantity()>0){
-                            o=AllCategories.get(i).getAllqrOptions().get(j);
-                            os.add(new Option(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription()));
-                        }
-                if(os.size()>0) {
-                    int QrStatus=0;
-                    if (PWP.isChecked()) QrStatus=1;
-                    Qr.AddQr(new Qr(r(), QrStatus, os), new Qr.AddQrCode() {
-                        @Override
-                        public void QrCodeAdded(String id) {
-                            VQR.setVisibility(View.VISIBLE);
-                            VMenu.setVisibility(View.GONE);
-
-                            if (id.equals("")) id="0";
-                            ImageView img=findViewById(R.id.QR_img);
-                            try {
-                                img.setImageBitmap(encodeAsBitmap(id));
-                            } catch (WriterException e) {
-                                e.printStackTrace();
+                if(PWP.isChecked() ||EP.isChecked()) {
+                    ArrayList<Qr.qrOption> os = new ArrayList<>();
+                    for (int i = 0; i < AllCategories.size(); i++)
+                        for (int j = 0; j < AllCategories.get(i).getAllqrOptions().size(); j++)
+                            if (AllCategories.get(i).getAllqrOptions().get(j).getQuantity() > 0) {
+                                os.add(AllCategories.get(i).getAllqrOptions().get(j));
                             }
+                    if (os.size() > 0) {
+                        int QrStatus = 0;
+                        if (PWP.isChecked()) QrStatus = 1;
+                        Qr.AddQr(new Qr(r(), QrStatus, os), new Qr.AddQrCode() {
+                            @Override
+                            public void QrCodeAdded(String id) {
+                                VQR.setVisibility(View.VISIBLE);
+                                VMenu.setVisibility(View.GONE);
 
-                            Qr.isQrChanged(id, new Qr.QrCode() {
-                                @Override
-                                public void isQrChanged(int status) {
-                                    if(status==0 || status==1){
-                                        Qrstatus.setText("Waiting...");
-                                    }else if(status==2){
-                                        Qrstatus.setText("Points added successfully");
-                                    }else if(status==3){
-                                        Qrstatus.setText("Payment was successful");
-                                    }else if(status==4){
-                                        Qrstatus.setText("Not enough points");
-                                    }
+                                PWP.setChecked(false);
+                                EP.setChecked(false);
+                                Total.setText("Total: 0 Dzd");
+
+                                if (id.equals("")) id = "0";
+                                ImageView img = findViewById(R.id.QR_img);
+                                try {
+                                    img.setImageBitmap(encodeAsBitmap(id));
+                                } catch (WriterException e) {
+                                    e.printStackTrace();
                                 }
-                            });
 
-                        }
-                    });
+                                Qr.isQrChanged(id, new Qr.QrCode() {
+                                    @Override
+                                    public void isQrChanged(int status) {
+                                        if (status == 0 || status == 1) {
+                                            Qrstatus.setText("Waiting...");
+                                        } else if (status == 2) {
+                                            Qrstatus.setText("Points added successfully");
+                                        } else if (status == 3) {
+                                            Qrstatus.setText("Payment was successful");
+                                        } else if (status == 4) {
+                                            Qrstatus.setText("Not enough points");
+                                        }
+                                    }
+                                });
+                            }
+                        });
+                    }
                 }
             }
         });
@@ -130,10 +133,6 @@ public class Qr_Generator extends AppCompatActivity {
             public void onClick(View v) {
                 VQR.setVisibility(View.GONE);
                 VMenu.setVisibility(View.VISIBLE);
-
-                progressBar.setVisibility(View.VISIBLE);
-                QrMenuL.setVisibility(View.INVISIBLE);
-                Total.setText("Total: 0 Dzd");
                 Refresh();
             }
         });
@@ -160,7 +159,6 @@ public class Qr_Generator extends AppCompatActivity {
     }
 
     public int r(){
-        Total=findViewById(R.id.total);
         int T=0;
 
         for (int i=0;i<AllCategories.size();i++)
@@ -171,6 +169,9 @@ public class Qr_Generator extends AppCompatActivity {
         return T;
     }
     public void Refresh(){
+        progressBar.setVisibility(View.VISIBLE);
+        QrMenuL.setVisibility(View.INVISIBLE);
+
         Category.ReadCategories(new Category.CategoriesStatus() {
             @Override
             public void isLoaded(ArrayList<Category> allCategories) {
