@@ -83,31 +83,42 @@ public class Qr_Generator extends AppCompatActivity {
                 Qr.qrOption o;
                 for (int i=0;i<AllCategories.size();i++)
                     for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
-                        if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()){
+                        if(AllCategories.get(i).getAllqrOptions().get(j).getQuantity()>0){
                             o=AllCategories.get(i).getAllqrOptions().get(j);
                             os.add(new Option(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription()));
                         }
                 if(os.size()>0) {
-                    String Id;
-                    if (PWP.isChecked()) Id=Id=Qr.AddQr(new Qr(r(), 0, os));
-                    else Id=Qr.AddQr(new Qr(r(), 0, os));
-                    G_QR(Id);
-
-                    VQR.setVisibility(View.VISIBLE);
-                    VMenu.setVisibility(View.GONE);
-
-                    Qr.isQrChanged(Id, new Qr.QrCode() {
+                    int QrStatus=0;
+                    if (PWP.isChecked()) QrStatus=1;
+                    Qr.AddQr(new Qr(r(), QrStatus, os), new Qr.AddQrCode() {
                         @Override
-                        public void isQrChanged(int status) {
-                            if(status==0 || status==1){
-                                Qrstatus.setText("Waiting...");
-                            }else if(status==2){
-                                Qrstatus.setText("Points added successfully");
-                            }else if(status==3){
-                                Qrstatus.setText("Payment was successful");
-                            }else if(status==4){
-                                Qrstatus.setText("Not enough points");
+                        public void QrCodeAdded(String id) {
+                            VQR.setVisibility(View.VISIBLE);
+                            VMenu.setVisibility(View.GONE);
+
+                            if (id.equals("")) id="0";
+                            ImageView img=findViewById(R.id.QR_img);
+                            try {
+                                img.setImageBitmap(encodeAsBitmap(id));
+                            } catch (WriterException e) {
+                                e.printStackTrace();
                             }
+
+                            Qr.isQrChanged(id, new Qr.QrCode() {
+                                @Override
+                                public void isQrChanged(int status) {
+                                    if(status==0 || status==1){
+                                        Qrstatus.setText("Waiting...");
+                                    }else if(status==2){
+                                        Qrstatus.setText("Points added successfully");
+                                    }else if(status==3){
+                                        Qrstatus.setText("Payment was successful");
+                                    }else if(status==4){
+                                        Qrstatus.setText("Not enough points");
+                                    }
+                                }
+                            });
+
                         }
                     });
                 }
@@ -154,7 +165,7 @@ public class Qr_Generator extends AppCompatActivity {
 
         for (int i=0;i<AllCategories.size();i++)
             for (int j=0;j<AllCategories.get(i).getAllqrOptions().size();j++)
-                if(AllCategories.get(i).getAllqrOptions().get(j).getSelect()) T+=AllCategories.get(i).getAllqrOptions().get(j).getPrice();
+                if(AllCategories.get(i).getAllqrOptions().get(j).getQuantity()>0) T+=AllCategories.get(i).getAllqrOptions().get(j).getQuantity()*AllCategories.get(i).getAllqrOptions().get(j).getPrice();
         Total.setText("Total: "+String.valueOf(T)+" Dzd");
 
         return T;
@@ -172,7 +183,7 @@ public class Qr_Generator extends AppCompatActivity {
                     allO=new ArrayList<>();
                     for (int j=0;j<all.get(i).getAllOptions().size();j++){
                         o=all.get(i).getAllOptions().get(j);
-                        allO.add(new Qr.qrOption(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription(),false));
+                        allO.add(new Qr.qrOption(o.getId(),o.getName(),o.getPrice(),o.getImgName(),o.getDescription(),0));
                     }
                     AllCategories.get(i).setAllqrOptions(allO);
                 }
@@ -189,16 +200,6 @@ public class Qr_Generator extends AppCompatActivity {
 
 
 
-    public void G_QR(String id){
-        if (id=="") id="0";
-        String s=id;
-        ImageView img=findViewById(R.id.QR_img);
-        try {
-            img.setImageBitmap(encodeAsBitmap(id));
-        } catch (WriterException e) {
-            e.printStackTrace();
-        }
-    }
 
 
     Bitmap encodeAsBitmap(String str) throws WriterException {
@@ -252,27 +253,30 @@ public class Qr_Generator extends AppCompatActivity {
         public class ViewHolder1 extends RecyclerView.ViewHolder {
             private final TextView OptionName;
             private final TextView OptionPrice;
-            private final CheckBox OptionSelect;
+            private final TextView OptionQuantity;
+            private final ImageButton OptionQuantityAdd;
+            private final ImageButton OptionQuantityRemove;
 
             public ViewHolder1(View view) {
                 super(view);
 
                 OptionName = view.findViewById(R.id.OptionName);
                 OptionPrice = view.findViewById(R.id.OptionPrice);
-                OptionSelect = view.findViewById(R.id.OptionSelect);
+                OptionQuantity = view.findViewById(R.id.OptionQuantity);
+                OptionQuantityAdd = view.findViewById(R.id.OptionQuantityAdd);
+                OptionQuantityRemove = view.findViewById(R.id.OptionQuantityRemove);
 
             }
 
             public TextView getOptionName() { return OptionName;  }
             public TextView getOptionPrice() { return OptionPrice;  }
-            public CheckBox getOptionSelect() { return OptionSelect;  }
+            public TextView getOptionQuantity() { return OptionQuantity;  }
+            public ImageButton getOptionQuantityAdd() { return OptionQuantityAdd;  }
+            public ImageButton getOptionQuantityRemove() { return OptionQuantityRemove;  }
         }
 
 
         public CustomAdapter() {
-        }
-        public CustomAdapter(int viewType) {
-            ViewType=viewType;
         }
         public CustomAdapter(int viewType, int categoryIndex) {
             ViewType=viewType;
@@ -301,11 +305,22 @@ public class Qr_Generator extends AppCompatActivity {
                     String price = AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getPrice() +" DZD";
                     viewHolder1.getOptionPrice().setText(price);
 
-                    viewHolder1.getOptionSelect().setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                    viewHolder1.getOptionQuantityAdd().setOnClickListener(new View.OnClickListener() {
                         @Override
-                        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                            AllCategories.get(CategoryIndex).getAllqrOptions().get(position).setSelect(isChecked);
+                        public void onClick(View v) {
+                            AllCategories.get(CategoryIndex).getAllqrOptions().get(position).setQuantity(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getQuantity()+1);
+                            viewHolder1.getOptionQuantity().setText(String.valueOf(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getQuantity()));
                             r();
+                        }
+                    });
+                    viewHolder1.getOptionQuantityRemove().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            if(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getQuantity()>0) {
+                                AllCategories.get(CategoryIndex).getAllqrOptions().get(position).setQuantity(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getQuantity()-1);
+                                viewHolder1.getOptionQuantity().setText(String.valueOf(AllCategories.get(CategoryIndex).getAllqrOptions().get(position).getQuantity()));
+                                r();
+                            }
                         }
                     });
 

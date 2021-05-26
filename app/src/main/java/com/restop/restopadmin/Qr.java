@@ -2,6 +2,8 @@ package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -17,16 +19,18 @@ public class Qr {
     private ArrayList<Option> Options;
 
     static class qrOption extends Option{
-        private Boolean Select;
-        public qrOption(String id, String name, int price, String imgName, String description,Boolean select) {
+        private int Quantity;
+        public qrOption(String id, String name, int price, String imgName, String description,int quantity) {
             super(id, name, price, imgName, description);
-            Select=select;
+            Quantity=quantity;
         }
-        public Boolean getSelect() {
-            return Select;
+
+        public int getQuantity() {
+            return Quantity;
         }
-        public void setSelect(Boolean select) {
-            Select = select;
+
+        public void setQuantity(int quantity) {
+            Quantity = quantity;
         }
     }
     static class qrCategory extends Category{
@@ -46,6 +50,9 @@ public class Qr {
 
     interface QrCode{
         void isQrChanged(int status);
+    }
+    interface AddQrCode{
+        void QrCodeAdded(String id);
     }
 
     public Qr() {
@@ -93,11 +100,15 @@ public class Qr {
         Options = options;
     }
 
-    public static String AddQr(Qr qr){
+    public static void AddQr(Qr qr,AddQrCode addQrCode){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").push();
         qr.setId(ref.getKey());
-        ref.setValue(qr);
-        return ref.getKey();
+        ref.setValue(qr).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) addQrCode.QrCodeAdded(ref.getKey());
+            }
+        });
     }
     public static void isQrChanged(String id,QrCode qrCode){
         DatabaseReference ref= FirebaseDatabase.getInstance().getReference().child("QrCode").child(id);
