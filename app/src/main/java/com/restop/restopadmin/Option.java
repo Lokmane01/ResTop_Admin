@@ -125,6 +125,7 @@ public class Option {
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
+                imgStatus.isLoaded(null);
             }
         });
     }
@@ -155,12 +156,14 @@ public class Option {
         ref.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
+                DeleteOptionImg(option.getImgName());
                 if(task.isSuccessful()) optionsStatusC.onDataChange();
             }
         });
-        if(!option.getImgName().equals("default.jpg")) {
-            String ImgPath = "Menu/" + option.getImgName();
-            FirebaseStorage.getInstance().getReference().child(ImgPath).delete();
-        }
     }
+    public static void DeleteOptionImg(String imgName){
+        if(!imgName.equals("default.jpg")) {
+            String ImgPath = "Menu/" + imgName;
+            FirebaseStorage.getInstance().getReference().child(ImgPath).delete();
+        }}
 }

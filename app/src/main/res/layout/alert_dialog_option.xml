@@ -101,6 +101,14 @@
             app:layout_constraintStart_toStartOf="@+id/VImg"
             app:layout_constraintTop_toTopOf="@+id/VImg"
             android:visibility="invisible"/>
+        <ImageView
+            android:id="@+id/dialog_icon_clear"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_baseline_clear"
+            app:layout_constraintTop_toTopOf="@+id/VImg"
+            app:layout_constraintRight_toRightOf="@+id/VImg"
+            android:visibility="invisible"/>
 
         <ProgressBar
             android:id="@+id/dialog_progressbar"

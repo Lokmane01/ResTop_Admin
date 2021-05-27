@@ -14,6 +14,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -62,6 +63,7 @@ public class Menu extends AppCompatActivity {
     ImageView DialogOptionImage;
     ImageView DialogIImage;
     ImageView DialogIUpload;
+    ImageView DialogIClear;
 
     interface PopUpOptionC{
         void btnClicked(Option option);
@@ -187,7 +189,7 @@ public class Menu extends AppCompatActivity {
         });
     }
 
-    public void PopUpOption(int categoryIndex,int position, PopUpOptionC popUpOptionC){
+    public void PopUpOption(int categoryIndex, int position, Drawable OptionImg, PopUpOptionC popUpOptionC){
         alertDialog=new AlertDialog.Builder(this);
         view=getLayoutInflater().inflate(R.layout.alert_dialog_option,null);
 
@@ -198,6 +200,7 @@ public class Menu extends AppCompatActivity {
         DialogOptionImage=view.findViewById(R.id.dialog_option_image);
         DialogIImage=view.findViewById(R.id.dialog_icon_image);
         DialogIUpload=view.findViewById(R.id.dialog_icon_upload);
+        DialogIClear=view.findViewById(R.id.dialog_icon_clear);
         ProgressBar DialogProgressbar=view.findViewById(R.id.dialog_progressbar);
 
         Button DialogBtn=view.findViewById(R.id.dialog_btn);
@@ -210,6 +213,9 @@ public class Menu extends AppCompatActivity {
             DialogOptionName.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getName());
             DialogOptionPrice.setText(String.valueOf(AllCategories.get(categoryIndex).getAllOptions().get(position).getPrice()));
             DialogOptionDescription.setText(AllCategories.get(categoryIndex).getAllOptions().get(position).getDescription());
+            DialogOptionImage.setImageDrawable(OptionImg);
+            DialogIImage.setVisibility(View.INVISIBLE);
+            DialogIClear.setVisibility(View.VISIBLE);
             option.setImgName(AllCategories.get(categoryIndex).getAllOptions().get(position).getImgName());
         }else option.setImgName("default.jpg");
 
@@ -292,6 +298,18 @@ public class Menu extends AppCompatActivity {
                 });
             }
         });
+
+        DialogIClear.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DialogIClear.setVisibility(View.INVISIBLE);
+                DialogOptionImage.setImageDrawable(getDrawable(R.drawable.bg));
+                DialogIImage.setVisibility(View.VISIBLE);
+                DialogIUpload.setVisibility(View.INVISIBLE);
+                Option.DeleteOptionImg(option.getImgName());
+                option.setImgName("default.jpg");
+            }
+        });
     }
 
 
@@ -308,6 +326,7 @@ public class Menu extends AppCompatActivity {
                 DialogOptionImage.setImageBitmap(bitmap);
                 DialogIImage.setVisibility(View.INVISIBLE);
                 DialogIUpload.setVisibility(View.VISIBLE);
+                DialogIClear.setVisibility(View.VISIBLE);
 
             } catch (FileNotFoundException e) {
                 e.printStackTrace();
@@ -421,7 +440,13 @@ public class Menu extends AppCompatActivity {
                     Option.getImg(AllCategories.get(CategoryIndex).getAllOptions().get(position).getImgName(), new Option.ImgStatus() {
                         @Override
                         public void isLoaded(Bitmap img) {
-                            viewHolder1.getOptionImg().setImageBitmap(img);
+                            if(img!=null)viewHolder1.getOptionImg().setImageBitmap(img);
+                            else Option.getImg("default.jpg", new Option.ImgStatus() {
+                                @Override
+                                public void isLoaded(Bitmap img) {
+                                    viewHolder1.getOptionImg().setImageBitmap(img);
+                                }
+                            });
                         }
                     });
 
@@ -433,7 +458,7 @@ public class Menu extends AppCompatActivity {
                         public boolean onMenuItemClick(MenuItem item) {
                             switch (item.getItemId()){
                                 case R.id.Edit:
-                                    PopUpOption(CategoryIndex, position, new PopUpOptionC() {
+                                    PopUpOption(CategoryIndex, position,viewHolder1.getOptionImg().getDrawable(), new PopUpOptionC() {
                                         @Override
                                         public void btnClicked(Option option) {
                                             AllCategories.get(CategoryIndex).getAllOptions().set(position,option);
@@ -489,7 +514,7 @@ public class Menu extends AppCompatActivity {
                                     PopUpCategory(position);
                                     break;
                                 case R.id.Add_New_Option:
-                                    PopUpOption(position, -1, new PopUpOptionC() {
+                                    PopUpOption(position, -1,null, new PopUpOptionC() {
                                         @Override
                                         public void btnClicked(Option option) {
                                             AllCategories.get(position).getAllOptions().add(option);
