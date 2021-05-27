@@ -52,6 +52,8 @@ public class Qr_Generator extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qr_generator);
 
+        Notification.sendNotification(this,"hahaha","hahahahaha");
+
         LinearLayout Menu=findViewById(R.id.nMenu);
         Menu.setOnClickListener(new View.OnClickListener() {
             @Override

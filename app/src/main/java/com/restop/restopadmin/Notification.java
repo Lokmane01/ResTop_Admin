@@ -1,5 +1,6 @@
 package com.restop.restopadmin;
 
+import android.content.Context;
 import android.widget.Toast;
 
 import com.android.volley.AuthFailureError;
@@ -8,6 +9,7 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -15,12 +17,15 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-public class sendNotification {
-    private RequestQueue mRequestQue;
-    private final String URL = "https://fcm.googleapis.com/fcm/send";
+public class Notification {
 
-    private void sendNotification(String title,String text) {
+    interface NotificationI{
+        void isSent();
+    }
 
+    public static void sendNotification(Context context, String title, String text) {
+        RequestQueue mRequestQue = Volley.newRequestQueue(context);
+        final String URL = "https://fcm.googleapis.com/fcm/send";
         JSONObject json = new JSONObject();
         try {
             json.put("to","/topics/"+"Notification");
@@ -40,6 +45,7 @@ public class sendNotification {
                     new Response.ErrorListener() {
                         @Override
                         public void onErrorResponse(VolleyError error) {
+                            Toast.makeText(context,"Error",Toast.LENGTH_LONG).show();
                         }
                     })
             {
