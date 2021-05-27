@@ -20,6 +20,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -52,7 +53,13 @@ public class Qr_Generator extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qr_generator);
 
-        Notification.sendNotification(this,"hahaha","hahahahaha");
+        Notification.sendNotification(this, "hahaha", "hahahahaha", new Notification.NotificationI() {
+            @Override
+            public void isSent(Boolean ok) {
+                if(ok) Toast.makeText(Qr_Generator.this,"sent",Toast.LENGTH_LONG).show();
+                else Toast.makeText(Qr_Generator.this,"unsent",Toast.LENGTH_LONG).show();
+            }
+        });
 
         LinearLayout Menu=findViewById(R.id.nMenu);
         Menu.setOnClickListener(new View.OnClickListener() {

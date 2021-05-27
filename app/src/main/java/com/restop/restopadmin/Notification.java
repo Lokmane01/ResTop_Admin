@@ -20,10 +20,10 @@ import java.util.Map;
 public class Notification {
 
     interface NotificationI{
-        void isSent();
+        void isSent(Boolean ok);
     }
 
-    public static void sendNotification(Context context, String title, String text) {
+    public static void sendNotification(Context context, String title, String text,NotificationI notificationI) {
         RequestQueue mRequestQue = Volley.newRequestQueue(context);
         final String URL = "https://fcm.googleapis.com/fcm/send";
         JSONObject json = new JSONObject();
@@ -40,12 +40,13 @@ public class Notification {
                     new Response.Listener<JSONObject>() {
                         @Override
                         public void onResponse(JSONObject response) {
+                            notificationI.isSent(true);
                         }
                     },
                     new Response.ErrorListener() {
                         @Override
                         public void onErrorResponse(VolleyError error) {
-                            Toast.makeText(context,"Error",Toast.LENGTH_LONG).show();
+                            notificationI.isSent(false);
                         }
                     })
             {
