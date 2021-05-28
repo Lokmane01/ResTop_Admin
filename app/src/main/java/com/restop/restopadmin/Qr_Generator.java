@@ -14,7 +14,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -53,14 +52,6 @@ public class Qr_Generator extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qr_generator);
 
-        Notification.sendNotification(this, "hahaha", "hahahahaha", new Notification.NotificationI() {
-            @Override
-            public void isSent(Boolean ok) {
-                if(ok) Toast.makeText(Qr_Generator.this,"sent",Toast.LENGTH_LONG).show();
-                else Toast.makeText(Qr_Generator.this,"unsent",Toast.LENGTH_LONG).show();
-            }
-        });
-
         LinearLayout Menu=findViewById(R.id.nMenu);
         Menu.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,6 +61,16 @@ public class Qr_Generator extends AppCompatActivity {
                 finish();
             }
         });
+        LinearLayout Setting=findViewById(R.id.Setting);
+        Setting.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(Qr_Generator.this,Notification.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+
         progressBar=findViewById(R.id.progressBar);
         QrMenuL=findViewById(R.id.QrMenuL);
         VMenu=findViewById(R.id.VMenu);

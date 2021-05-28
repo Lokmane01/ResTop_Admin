@@ -265,6 +265,7 @@
                 android:textColor="@color/eblack"/>
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/Setting"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"

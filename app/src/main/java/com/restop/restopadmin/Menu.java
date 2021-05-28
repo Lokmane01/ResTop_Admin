@@ -84,6 +84,15 @@ public class Menu extends AppCompatActivity {
                 finish();
             }
         });
+        LinearLayout Setting=findViewById(R.id.Setting);
+        Setting.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(Menu.this,Notification.class);
+                startActivity(intent);
+                finish();
+            }
+        });
 
 
 
