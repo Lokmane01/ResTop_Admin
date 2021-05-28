@@ -59,7 +59,7 @@ public class Notification extends AppCompatActivity {
             public void onClick(View v) {
                 String txtTitle=Title.getText().toString();
                 String txtText=Text.getText().toString();
-                if(!txtText.equals("") && !txtText.equals("")){
+                if(!txtText.equals("") && !txtText.equals("") && !ImgName.equals("default.jpg")){
                     notificationSender.setTitle(txtTitle);
                     notificationSender.setText(txtText);
                     notificationSender.setImgName(ImgName);
@@ -124,6 +124,7 @@ public class Notification extends AppCompatActivity {
         IconClear.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                ImgName="default.jpg";
                 IconClear.setVisibility(View.INVISIBLE);
                 Image.setImageDrawable(getDrawable(R.drawable.bg));
                 IconImage.setVisibility(View.VISIBLE);
