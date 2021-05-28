@@ -1,6 +1,7 @@
 package com.restop.restopadmin;
 
 import android.content.Context;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
 
@@ -12,9 +13,11 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -27,6 +30,8 @@ public class NotificationSender {
     private String Title;
     private String Text;
     private String ImgName;
+
+    public static String Path;
 
     interface NotificationI{
         void isSent(Boolean ok);
@@ -78,7 +83,18 @@ public class NotificationSender {
         ref.setValue(notification).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
-                if(task.isSuccessful()) notificationI.isSent(true);
+                if(task.isSuccessful()) {
+                    FirebaseStorage.getInstance().getReference().child("Notification/" + notification.getImgName())
+                            .getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
+                        @Override
+                        public void onSuccess(Uri uri) {
+                            Uri downloadUri = uri;
+                            Path = downloadUri.toString();
+                            notificationI.isSent(true);
+                        }
+                    });
+
+                }
             }
         });
     }
@@ -93,8 +109,10 @@ public class NotificationSender {
                     try {
                         json.put("to","/topics/"+"Notification");
                         JSONObject notificationObj = new JSONObject();
-                        notificationObj.put("id",notification.getId());
-                        json.put("data",notificationObj);
+                        notificationObj.put("title",notification.getTitle());
+                        notificationObj.put("body",notification.getText());
+                        notificationObj.put("image",Path);
+                        json.put("notification",notificationObj);
                         JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, URL,
                                 json,
                                 new Response.Listener<JSONObject>() {
