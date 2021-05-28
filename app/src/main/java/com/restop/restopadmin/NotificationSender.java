@@ -93,8 +93,8 @@ public class NotificationSender {
                     try {
                         json.put("to","/topics/"+"Notification");
                         JSONObject notificationObj = new JSONObject();
-                        notificationObj.put("title",notification.getId());
-                        json.put("notification",notificationObj);
+                        notificationObj.put("id",notification.getId());
+                        json.put("data",notificationObj);
                         JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, URL,
                                 json,
                                 new Response.Listener<JSONObject>() {
