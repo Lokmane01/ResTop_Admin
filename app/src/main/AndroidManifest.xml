@@ -11,6 +11,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ResTopAdmin">
+        <activity android:name=".Settings"/>
+        <activity android:name=".AboutUs" />
+        <activity android:name=".PasswordEdit" />
+        <activity android:name=".EmailEdit" />
         <activity android:name=".Notification"></activity>
         <activity android:name=".Qr_Generator" />
         <activity android:name=".Menu" />
