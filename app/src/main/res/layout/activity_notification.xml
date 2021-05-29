@@ -26,7 +26,6 @@
         android:layout_height="wrap_content"
         android:textColor="@color/eblack"
         android:layout_marginTop="15dp"
-        android:background="@drawable/cercle"
         android:hint="Title">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/Title"
@@ -39,7 +38,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="@color/eblack"
-        android:background="@drawable/cercle"
         android:layout_marginTop="10dp"
         android:hint="Description">
 
