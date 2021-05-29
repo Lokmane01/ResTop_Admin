@@ -69,10 +69,10 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:layout_margin="05dp"
-
             android:background="@drawable/btncercle"
             android:text="Cancel"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimarySoft"/>
 
         <Button
             android:id="@+id/NewEdit"
@@ -82,6 +82,7 @@
             android:layout_margin="05dp"
             android:background="@drawable/btncercle"
             android:text="Edit"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimarySoft"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
