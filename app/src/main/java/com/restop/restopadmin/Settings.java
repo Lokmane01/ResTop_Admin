@@ -29,7 +29,7 @@ public class Settings extends AppCompatActivity {
         sendNotification.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-            intent = new Intent(Settings.this,NotificationSend.class);
+            intent = new Intent(Settings.this,Notification.class);
             startActivity(intent);
             }
         });
@@ -57,14 +57,14 @@ public class Settings extends AppCompatActivity {
 
             }
         });
-        signOut.setOnClickListener(new View.OnClickListener() {
+        /*signOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 intent = new Intent(Settings.this,SignIn.class);
                 startActivity(intent);
                 finish();
             }
-        });
+        });*/
 
     }
 }
