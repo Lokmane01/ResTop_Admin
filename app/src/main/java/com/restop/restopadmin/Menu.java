@@ -88,11 +88,12 @@ public class Menu extends AppCompatActivity {
         Setting.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(Menu.this,Notification.class);
+                Intent intent=new Intent(Menu.this,Settings.class);
                 startActivity(intent);
                 finish();
             }
         });
+
 
 
 

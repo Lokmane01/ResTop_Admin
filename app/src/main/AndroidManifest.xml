@@ -7,16 +7,18 @@
 
     <application
         android:allowBackup="true"
+        android:hardwareAccelerated="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:largeHeap="true"
         android:theme="@style/Theme.ResTopAdmin">
         <activity android:name=".Settings"/>
         <activity android:name=".AboutUs" />
         <activity android:name=".PasswordEdit" />
         <activity android:name=".EmailEdit" />
-        <activity android:name=".Notification"></activity>
+        <activity android:name=".Notification"/>
         <activity android:name=".Qr_Generator" />
         <activity android:name=".Menu" />
         <activity android:name=".MainActivity">

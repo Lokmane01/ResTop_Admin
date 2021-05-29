@@ -64,8 +64,8 @@ public class AboutUs extends AppCompatActivity {
         phone = (TextView) findViewById(R.id.Phone);
         addLogo = (Button) findViewById(R.id.AddLogo);
         restaurantlogo = (CircleImageView) findViewById(R.id.Logo);
-        storageReference=storageReference.child("Logo");
-        storageReference.getPath();
+       storageReference=storageReference.child("Settings").child("Logo");
+       storageReference.getPath();
         firebaseDatabase.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -98,7 +98,7 @@ public class AboutUs extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
-        firebaseDatabase.child("LogoUrl").addValueEventListener(new ValueEventListener() {
+     /*   firebaseDatabase.child("LogoUrl").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 String link = snapshot.getValue(String.class);
@@ -111,7 +111,7 @@ public class AboutUs extends AppCompatActivity {
                 Toast.makeText(AboutUs.this, "Error Loading Image", Toast.LENGTH_SHORT).show();
 
             }
-        });
+        });*/
         addLogo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

@@ -25,6 +25,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="@color/eblack"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/cercle"
         android:hint="Title">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/Title"
@@ -37,12 +39,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="@color/eblack"
-        android:hint="Text">
+        android:background="@drawable/cercle"
+        android:layout_marginTop="10dp"
+        android:hint="Description">
+
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/Text"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/eblack"/>
+            android:layout_height="104dp"
+            android:textColor="@color/eblack" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
@@ -54,17 +59,21 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/VImg"
-        android:layout_width="196dp"
-        android:layout_height="124dp"
+        android:layout_width="250dp"
+        android:layout_height="150dp"
         android:layout_gravity="center_horizontal">
 
         <ImageView
             android:id="@+id/Image"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="249dp"
+            android:layout_height="153dp"
+            android:layout_marginTop="24dp"
+            android:background="@color/primaryColor"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:background="@color/primaryColor"/>
+            />
+
         <ImageView
             android:id="@+id/Icon_image"
             android:layout_width="48dp"
