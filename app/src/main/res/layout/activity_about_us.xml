@@ -9,13 +9,12 @@
     android:layout_margin="5dp"
     tools:context=".AboutUs">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/linearLayout6"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:background="@color/colorPrimary"
+        android:layout_height="180dp"
+        android:background="@drawable/cercle"
         android:gravity="center"
-        android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -23,28 +22,30 @@
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/Logo"
             android:layout_width="200dp"
-            android:layout_height="140dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:src="@drawable/ic_baseline_image" />
+            android:layout_height="150dp"
+            android:src="@drawable/ic_baseline_image"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <Button
-            android:id="@+id/AddLogo"
-            android:layout_width="wrap_content"
-            android:layout_height="28dp"
-            android:background="@drawable/btncercle1"
-            android:gravity="center"
-            android:text="Add Logo"
-            android:textColor="@color/colorRed"
-            android:textSize="10sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+        <ProgressBar
+            android:id="@+id/LogoProgress"
+            android:layout_width="140dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     <LinearLayout
-        android:layout_width="396dp"
+        android:layout_width="match_parent"
         android:layout_height="294dp"
-        android:layout_margin="5dp"
+        android:layout_margin="10dp"
         android:background="@drawable/linearlayoutcercle"
         android:gravity="center"
         android:orientation="vertical"
@@ -53,7 +54,7 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.814">
+        app:layout_constraintVertical_bias="0.95">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -64,9 +65,9 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginLeft="15dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginLeft="10dp"
                 android:background="@drawable/ic_baseline_email" />
 
             <TextView
@@ -89,8 +90,8 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="70dp"
-                android:layout_height="50dp"
+                android:layout_width="50dp"
+                android:layout_height="35dp"
                 android:layout_marginLeft="5dp"
                 android:background="@drawable/facebook" />
 
@@ -115,8 +116,8 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="60dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="35dp"
                 android:layout_marginLeft="10dp"
                 android:background="@drawable/instagram" />
 
@@ -140,8 +141,8 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="60dp"
-                android:layout_height="40dp"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
                 android:layout_marginLeft="10dp"
                 android:background="@drawable/ic_baseline_phone" />
 
@@ -171,35 +172,37 @@
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="30dp"
+            android:layout_height="20dp"
             android:text="ResTop team"
             android:textColor="#EFBB01"
-            android:textSize="15sp" />
+            android:textSize="10sp" />
 
         <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
             android:layout_marginLeft="5dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="3dp"
             android:background="@drawable/ic_baseline_copyright" />
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="396dp"
-        android:layout_height="73dp"
-        android:layout_margin="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_margin="10dp"
         android:background="@drawable/linearlayoutcercle"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.351">
+        app:layout_constraintVertical_bias="0.381">
 
         <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginLeft="25dp"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginLeft="10dp"
             android:background="@drawable/ic_baseline_restaurant_menu1" />
 
         <TextView

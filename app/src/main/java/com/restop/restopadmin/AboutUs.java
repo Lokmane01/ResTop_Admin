@@ -2,20 +2,15 @@ package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
@@ -25,8 +20,10 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -36,24 +33,23 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.OnProgressListener;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.squareup.picasso.Callback;
 import com.squareup.picasso.Picasso;
-
-import java.io.File;
 
 import static android.app.PendingIntent.getActivity;
 
 public class AboutUs extends AppCompatActivity {
     private static final int PICK_IMAGE = 1;
     Uri imageUri;
+    ProgressBar progressBar ;
     CircleImageView restaurantlogo;
     TextView phone,instagramAccount,facebookPage,restaurantName,email,stringEditing;
     EditText newString;
-    Button addLogo;
     String logoUrl;
     DatabaseReference firebaseDatabase= FirebaseDatabase.getInstance().getReference().child("About_Us");
     DatabaseReference mImageRef = firebaseDatabase.child("LogoUrl");
     FirebaseStorage firebaseStorage = FirebaseStorage.getInstance() ;
-    StorageReference storageReference =firebaseStorage.getReference().child("Logo");
+    StorageReference storageReference =firebaseStorage.getReference().child("Settings/");
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -63,16 +59,23 @@ public class AboutUs extends AppCompatActivity {
         facebookPage = (TextView) findViewById(R.id.Facebook);
         instagramAccount = (TextView) findViewById(R.id.Instagram);
         phone = (TextView) findViewById(R.id.Phone);
-        addLogo = (Button) findViewById(R.id.AddLogo);
         restaurantlogo = (CircleImageView) findViewById(R.id.Logo);
+        progressBar = (ProgressBar) findViewById(R.id.LogoProgress);
         mImageRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 String link = snapshot.getValue(String.class);
-                Picasso.get().load(link)
-                        .resize(200, 140)
-                        .into(restaurantlogo);
+                Picasso.get().load(link).into(restaurantlogo, new Callback() {
+                    @Override
+                    public void onSuccess() {
+                        progressBar.setVisibility(View.GONE);
+                    }
 
+                    @Override
+                    public void onError(Exception e) {
+
+                    }
+                });
                 };
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
@@ -112,7 +115,7 @@ public class AboutUs extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
-        addLogo.setOnClickListener(new View.OnClickListener() {
+        restaurantlogo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 chooseImg();
@@ -244,13 +247,21 @@ public class AboutUs extends AppCompatActivity {
         final ProgressDialog PD = new ProgressDialog(this);
         PD.setTitle("UPLoading LOGO ...");
         PD.show();
-        StorageReference riversRef = storageReference.child("Logo/");
+        StorageReference riversRef = storageReference.child("Logo.png");
         riversRef.putFile(imageUri)
                 .addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
                     @Override
                     public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
                         PD.dismiss();
                         Toast.makeText(AboutUs.this, "Logo is Uploaded", Toast.LENGTH_SHORT).show();
+                        riversRef.getDownloadUrl().addOnCompleteListener(new OnCompleteListener<Uri>() {
+                            @Override
+                            public void onComplete(@NonNull Task<Uri> task) {
+                                String LogoUrl = task.getResult().toString();
+                                firebaseDatabase.child("LogoUrl").setValue(String.valueOf(LogoUrl));
+                            }
+                        });
+
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
