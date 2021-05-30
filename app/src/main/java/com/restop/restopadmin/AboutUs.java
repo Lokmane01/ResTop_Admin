@@ -51,6 +51,7 @@ public class AboutUs extends AppCompatActivity {
     Button addLogo;
     String logoUrl;
     DatabaseReference firebaseDatabase= FirebaseDatabase.getInstance().getReference().child("About_Us");
+    DatabaseReference mImageRef = firebaseDatabase.child("LogoUrl");
     FirebaseStorage firebaseStorage = FirebaseStorage.getInstance() ;
     StorageReference storageReference =firebaseStorage.getReference().child("Logo");
     @Override
@@ -64,8 +65,21 @@ public class AboutUs extends AppCompatActivity {
         phone = (TextView) findViewById(R.id.Phone);
         addLogo = (Button) findViewById(R.id.AddLogo);
         restaurantlogo = (CircleImageView) findViewById(R.id.Logo);
-       storageReference=storageReference.child("Settings").child("Logo");
-       storageReference.getPath();
+        mImageRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String link = snapshot.getValue(String.class);
+                Picasso.get().load(link)
+                        .resize(200, 140)
+                        .into(restaurantlogo);
+
+                };
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+        storageReference.getPath();
         firebaseDatabase.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -98,20 +112,6 @@ public class AboutUs extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
-     /*   firebaseDatabase.child("LogoUrl").addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                String link = snapshot.getValue(String.class);
-                restaurantlogo.setImageURI(Uri.parse(link));
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(AboutUs.this, "Error Loading Image", Toast.LENGTH_SHORT).show();
-
-            }
-        });*/
         addLogo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -244,7 +244,6 @@ public class AboutUs extends AppCompatActivity {
         final ProgressDialog PD = new ProgressDialog(this);
         PD.setTitle("UPLoading LOGO ...");
         PD.show();
-
         StorageReference riversRef = storageReference.child("Logo/");
         riversRef.putFile(imageUri)
                 .addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
