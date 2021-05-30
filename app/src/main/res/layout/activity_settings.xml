@@ -10,9 +10,9 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/linearLayout"
-        android:layout_width="413dp"
+        android:layout_width="380dp"
         android:layout_height="189dp"
-        android:layout_margin="10dp"
+        android:layout_margin="5dp"
         android:background="@drawable/cercle"
         android:gravity="center_vertical"
         android:orientation="vertical"
@@ -32,6 +32,7 @@
             android:id="@+id/RestaurantImg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_margin="2dp"
             android:layout_gravity="center"
             android:background="@drawable/cercle"
             tools:layout_editor_absoluteX="16dp"
