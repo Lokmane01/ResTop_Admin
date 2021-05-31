@@ -29,8 +29,6 @@ import java.util.Random;
 public class Notification extends AppCompatActivity {
 
     String ImgName="default.jpg";
-
-
     ProgressBar progressBar;
     Bitmap bitmap;
     ImageView Image;
@@ -41,19 +39,15 @@ public class Notification extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notification);
-
         progressBar=findViewById(R.id.Icon_progressbar);
         Image=findViewById(R.id.Image);
         IconImage=findViewById(R.id.Icon_image);
         IconUpload=findViewById(R.id.Icon_upload);
         IconClear=findViewById(R.id.Icon_clear);
-
         EditText Title=findViewById(R.id.Title);
         EditText Text=findViewById(R.id.Text);
         Button Send=findViewById(R.id.Send);
-
         NotificationSender notificationSender=new NotificationSender();
-
         Send.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

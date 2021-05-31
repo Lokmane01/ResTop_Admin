@@ -1,11 +1,13 @@
 package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -35,12 +37,12 @@ public class EmailEdit extends AppCompatActivity {
         newEmail = (EditText) findViewById(R.id.Email);
         edit = (Button) findViewById(R.id.Edit);
         edit.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.M)
             @Override
             public void onClick(View view) {
                 final String NewEmail = newEmail.getText().toString();
                 final String ConfirmNewEmail = confiremEmail.getText().toString();
                 if (isValidData(EmailEdit.this, NewEmail, ConfirmNewEmail)) {
-                    if (newEmail.getText().toString() == confiremEmail.getText().toString() ) {
                         firebaseUser.updateEmail(NewEmail)
                                 .addOnCompleteListener(EmailEdit.this, new OnCompleteListener<Void>() {
                                     @Override
@@ -57,9 +59,9 @@ public class EmailEdit extends AppCompatActivity {
                                         }
                                     }
                                 });
-                    }else {
+
+                    } else {
                         confiremEmail.setTextColor(getColor(R.color.colorRed));
-                    }
                 }
             }
         });
