@@ -96,8 +96,6 @@ public class Notification extends AppCompatActivity {
 
                 ImgName="img_"+r0+r1+r2+ ".jpg";
                 notificationSender.setImgName(ImgName);
-
-
                 String imgPath="Notification/"+ImgName;
                 UploadTask uploadTask = FirebaseStorage.getInstance().getReference().child(imgPath).putBytes(data);
                 uploadTask.addOnFailureListener(new OnFailureListener() {

@@ -49,7 +49,7 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.549">
+        app:layout_constraintVertical_bias="0.559">
 
         <LinearLayout
             android:id="@+id/SendNotification"
@@ -63,8 +63,8 @@
             android:paddingLeft="8dp">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:background="@drawable/ic_baseline_notifications" />
 
             <TextView
@@ -73,7 +73,7 @@
                 android:text="Send Notification"
                 android:paddingLeft="10dp"
                 android:textColor="#000000"
-                android:textSize="25sp" />
+                android:textSize="20sp" />
 
         </LinearLayout>
 
@@ -88,17 +88,17 @@
             android:paddingLeft="10dp">
 
             <ImageView
-                android:layout_width="35dp"
-                android:layout_height="35dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:background="@drawable/ic_baseline_email" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingLeft="12dp"
-                android:text="Email Edit"
+                android:text="Change Email"
                 android:textColor="#000000"
-                android:textSize="25sp" />
+                android:textSize="20sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -113,17 +113,17 @@
             android:paddingLeft="10dp">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:background="@drawable/ic_baseline_key" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingLeft="10dp"
-                android:text="Password Edit"
+                android:text="Change Password"
                 android:textColor="#000000"
-                android:textSize="25sp" />
+                android:textSize="20sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -137,8 +137,8 @@
             android:paddingLeft="10dp">
 
             <ImageView
-                android:layout_width="35dp"
-                android:layout_height="35dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:background="@drawable/ic_baseline_info" />
 
             <TextView
@@ -147,7 +147,7 @@
                 android:paddingLeft="12dp"
                 android:text="About Us"
                 android:textColor="#000000"
-                android:textSize="25sp" />
+                android:textSize="20sp" />
         </LinearLayout>
 
 
@@ -170,7 +170,7 @@
         app:layout_constraintVertical_bias="0.0">
 
         <ImageView
-            android:layout_width="45dp"
+            android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/ic_baseline_exit_to_app" />
 

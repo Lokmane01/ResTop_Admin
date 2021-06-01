@@ -40,9 +40,9 @@ public class NotificationSender {
     public NotificationSender() {
     }
     public NotificationSender(String title, String text, String imgName) {
-        Title = title;
-        Text = text;
-        ImgName = imgName;
+        this.Title = title;
+        this.Text = text;
+        this.ImgName = imgName;
     }
 
     public String getId() {

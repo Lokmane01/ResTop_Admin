@@ -11,6 +11,8 @@ import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
@@ -44,7 +46,6 @@ public class AboutUs extends AppCompatActivity {
     ProgressBar progressBar ;
     CircleImageView restaurantlogo;
     TextView phone,instagramAccount,facebookPage,restaurantName,email,stringEditing;
-    EditText newString;
     String logoUrl;
     DatabaseReference firebaseDatabase= FirebaseDatabase.getInstance().getReference().child("About_Us");
     DatabaseReference mImageRef = firebaseDatabase.child("LogoUrl");
@@ -125,19 +126,19 @@ public class AboutUs extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
-                showDialog(AboutUs.this,"email","admin@exmple.exmple");
+                showDialog(AboutUs.this,"email"," admin@exmple.exmple");
             }
         });
         facebookPage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                 showDialog(AboutUs.this,"facebookPage","/Page Url");
+                 showDialog(AboutUs.this,"facebookPage"," Page Url");
                 }
         });
         instagramAccount.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                showDialog(AboutUs.this,"instagramAccount","/account Url");
+                showDialog(AboutUs.this,"instagramAccount"," account Url");
             }
         });
         restaurantName.setOnClickListener(new View.OnClickListener() {
@@ -168,18 +169,24 @@ public class AboutUs extends AppCompatActivity {
         newString.setHint(hint);
         switch (msg){
             case "email":
+                newString.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
                 editIcon.setImageDrawable(getDrawable(R.drawable.ic_baseline_email1));
                 break;
             case "facebookPage":
+                newString.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
                 editIcon.setImageDrawable(getDrawable(R.drawable.facebook));
                 break;
             case "instagramAccount":
+                newString.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
                 editIcon.setImageDrawable(getDrawable(R.drawable.instagram));
                 break;
             case "restaurantName":
+                newString.setInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
                 editIcon.setImageDrawable(getDrawable(R.drawable.ic_baseline_restaurant_menu1));
                 break;
             case "phone":
+                newString.setInputType(InputType.TYPE_CLASS_NUMBER);
+                newString.setFilters(new InputFilter[] {new InputFilter.LengthFilter(10)});
                 editIcon.setImageDrawable(getDrawable(R.drawable.ic_baseline_phone));
                 break;
         }
@@ -207,7 +214,6 @@ public class AboutUs extends AppCompatActivity {
                         String finalNewRestaurantName = newString.getText().toString();
                         firebaseDatabase.child("RestaurantName").setValue(finalNewRestaurantName);
                         restaurantName.setText(finalNewRestaurantName);
-                        Toast.makeText(activity, finalNewRestaurantName, Toast.LENGTH_SHORT).show();
                         break;
                     case "phone":
                         String finalNewphone = newString.getText().toString();
