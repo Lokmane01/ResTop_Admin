@@ -10,18 +10,19 @@
         android:hardwareAccelerated="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:largeHeap="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:largeHeap="true"
         android:theme="@style/Theme.ResTopAdmin">
-        <activity android:name=".Settings"/>
+        <activity android:name=".MainActivity"></activity>
+        <activity android:name=".Settings" />
         <activity android:name=".AboutUs" />
         <activity android:name=".PasswordEdit" />
         <activity android:name=".EmailEdit" />
-        <activity android:name=".Notification"/>
+        <activity android:name=".Notification" />
         <activity android:name=".Qr_Generator" />
         <activity android:name=".Menu" />
-        <activity android:name=".MainActivity">
+        <activity android:name=".Splashscreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
