@@ -65,7 +65,7 @@ public class Qr_Generator extends AppCompatActivity {
         Setting.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(Qr_Generator.this,Notification.class);
+                Intent intent=new Intent(Qr_Generator.this,Settings.class);
                 startActivity(intent);
                 finish();
             }

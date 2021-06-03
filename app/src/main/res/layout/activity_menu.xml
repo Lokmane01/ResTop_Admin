@@ -35,7 +35,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_margin="16dp"
-            android:src="@drawable/logo"/>
+            android:src="@drawable/logo_"/>
         <TextView
             android:text="ResTop"
             style="@style/Title"/>
