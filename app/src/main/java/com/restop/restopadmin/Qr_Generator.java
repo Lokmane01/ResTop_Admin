@@ -18,6 +18,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -45,6 +46,7 @@ public class Qr_Generator extends AppCompatActivity {
     TextView Total;
     TextView Qrstatus;
 
+    RadioGroup RGroup;
     com.google.android.material.radiobutton.MaterialRadioButton PWP;
     com.google.android.material.radiobutton.MaterialRadioButton EP;
     @Override
@@ -82,6 +84,7 @@ public class Qr_Generator extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         Total=findViewById(R.id.total);
+        RGroup=findViewById(R.id.RGroup);
         PWP=findViewById(R.id.PWP);
         EP=findViewById(R.id.EP);
 
@@ -105,8 +108,9 @@ public class Qr_Generator extends AppCompatActivity {
                                 VQR.setVisibility(View.VISIBLE);
                                 VMenu.setVisibility(View.GONE);
 
-                                PWP.setChecked(false);
-                                EP.setChecked(false);
+                                RGroup.clearCheck();
+
+
                                 Total.setText("Total: 0 Dzd");
 
                                 if (id.equals("")) id = "0";

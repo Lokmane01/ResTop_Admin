@@ -69,7 +69,7 @@
             android:layout_width="124dp"
             android:layout_height="124dp"
             android:scaleType="fitXY"
-            android:background="#f7f7f7"/>
+            android:background="#000"/>
         <TextView
             android:id="@+id/QR_status"
             android:layout_width="wrap_content"
@@ -120,11 +120,12 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <RadioGroup
+                        android:id="@+id/RGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                         <com.google.android.material.radiobutton.MaterialRadioButton
                             android:id="@+id/PWP"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textSize="16dp"
                             android:textColor="@color/black"
@@ -133,7 +134,7 @@
                             android:text="Pay with points"/>
                         <com.google.android.material.radiobutton.MaterialRadioButton
                             android:id="@+id/EP"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textSize="16dp"
                             android:textColor="@color/black"
