@@ -2,7 +2,6 @@ package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -72,7 +71,6 @@ public class Menu extends Fragment {
     public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         View view=inflater.inflate(R.layout.activity_menu,container,false);
-        //AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
 
 
@@ -110,13 +108,13 @@ public class Menu extends Fragment {
             }
         });
 
-        /*ImageView btn=view.findViewById(R.id.AddNC);
+        ImageView btn=view.findViewById(R.id.AddNC);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PopUpCategory(-1);
             }
-        });*/
+        });
 
         return view;
     }
