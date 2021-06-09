@@ -303,14 +303,14 @@ public class Menu extends Fragment {
         });
     }
 
-/*
+
     @Override
-    protected void onActivityResult(int reqCode, int resultCode, Intent data) {
+    public void onActivityResult(int reqCode, int resultCode, Intent data) {
         super.onActivityResult(reqCode, resultCode, data);
-        if (resultCode == RESULT_OK && reqCode == 1) {
+        if (resultCode == -1 && reqCode == 1) {
             try {
                 final Uri imageUri = data.getData();
-                final InputStream imageStream = getContentResolver().openInputStream(imageUri);
+                final InputStream imageStream = getActivity().getContentResolver().openInputStream(imageUri);
                 final Bitmap b = BitmapFactory.decodeStream(imageStream);
                 bitmap=Bitmap.createScaledBitmap(b, 392, 248, false);
 
@@ -328,7 +328,7 @@ public class Menu extends Fragment {
         }
     }
 
-*/
+
 
 
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
