@@ -72,110 +72,12 @@
     </LinearLayout>
 
 
-    <LinearLayout
-        android:id="@+id/VNav"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:background="@drawable/bg_nav"
-        android:orientation="horizontal"
-        android:paddingTop="4dp">
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:id="@+id/nMenu">
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/ic_baseline_restaurant_menu"
-                android:backgroundTint="@color/primaryColor"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="14dp"
-                android:gravity="center_vertical"
-                android:text="Home"
-                android:textSize="10dp"
-                android:textColor="@color/eblack"/>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:id="@+id/nQR_generator">
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/ic_baseline_qr_code"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="14dp"
-                android:gravity="center_vertical"
-                android:text="QR generator"
-                android:textSize="10dp"
-                android:textColor="@color/eblack"/>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/ic_baseline_star_half"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="14dp"
-                android:gravity="center_vertical"
-                android:text="Reviews"
-                android:textSize="10dp"
-                android:textColor="@color/eblack"/>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/ic_baseline_people_alt"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="14dp"
-                android:gravity="center_vertical"
-                android:text="Users"
-                android:textSize="10dp"
-                android:textColor="@color/eblack"/>
-        </LinearLayout>
-        <LinearLayout
-            android:id="@+id/Setting"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/ic_baseline_settings"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="14dp"
-                android:gravity="center_vertical"
-                android:text="Setting"
-                android:textSize="10dp"
-                android:textColor="@color/eblack"/>
-        </LinearLayout>
-
-    </LinearLayout>
+        app:menu="@menu/nav"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

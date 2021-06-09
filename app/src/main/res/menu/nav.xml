@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/ic_baseline_restaurant_menu"
+        android:title="Menu"/>
+    <item
+        android:id="@+id/nav_qr_generator"
+        android:icon="@drawable/ic_baseline_qr_code"
+        android:title="Qr generator"/>
+    <item
+        android:id="@+id/nav_reviews"
+        android:icon="@drawable/ic_baseline_star_half"
+        android:title="Reviews"/>
+    <item
+        android:id="@+id/nav_setting"
+        android:icon="@drawable/ic_baseline_settings"
+        android:title="Setting"/>
+</menu>

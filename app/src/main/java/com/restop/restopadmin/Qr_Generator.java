@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -22,6 +23,7 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -54,22 +56,25 @@ public class Qr_Generator extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qr_generator);
 
-        LinearLayout Menu=findViewById(R.id.nMenu);
-        Menu.setOnClickListener(new View.OnClickListener() {
+        BottomNavigationView nav=findViewById(R.id.bottom_nav);
+        nav.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override
-            public void onClick(View v) {
-                Intent intent=new Intent(Qr_Generator.this,Menu.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-        LinearLayout Setting=findViewById(R.id.Setting);
-        Setting.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent=new Intent(Qr_Generator.this,Settings.class);
-                startActivity(intent);
-                finish();
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                switch (item.getItemId()){
+                    case R.id.nav_menu:
+                        startActivity(new Intent(Qr_Generator.this,Menu.class));
+                        finish();
+                        break;
+                    case R.id.nav_reviews:
+                        startActivity(new Intent(Qr_Generator.this,Reviews.class));
+                        finish();
+                        break;
+                    case R.id.nav_setting:
+                        startActivity(new Intent(Qr_Generator.this,Settings.class));
+                        finish();
+                        break;
+                }
+                return true;
             }
         });
 

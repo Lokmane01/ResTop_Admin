@@ -2,9 +2,9 @@ package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +21,6 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -46,7 +45,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class Menu extends AppCompatActivity {
+public class Menu extends Fragment {
     ArrayList<Category> AllCategories;
     CustomAdapter adapter;
     CustomAdapter adapter2;
@@ -70,42 +69,24 @@ public class Menu extends AppCompatActivity {
     }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_menu);
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-
-        LinearLayout qr=findViewById(R.id.nQR_generator);
-        qr.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent=new Intent(Menu.this,Qr_Generator.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-        LinearLayout Setting=findViewById(R.id.Setting);
-        Setting.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent=new Intent(Menu.this,Settings.class);
-                startActivity(intent);
-                finish();
-            }
-        });
+        View view=inflater.inflate(R.layout.activity_menu,container,false);
+        //AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
 
 
 
-        progressBar=findViewById(R.id.progressBar);
-        VMenu=findViewById(R.id.VMenu);
+
+        progressBar=view.findViewById(R.id.progressBar);
+        VMenu=view.findViewById(R.id.VMenu);
 
 
-        recyclerView = findViewById(R.id.Menu);
-        recyclerView2 = findViewById(R.id.AllCategories);
+        recyclerView = view.findViewById(R.id.Menu);
+        recyclerView2 = view.findViewById(R.id.AllCategories);
 
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView2.setLayoutManager(new LinearLayoutManager(this,RecyclerView.HORIZONTAL,false));
+        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+        recyclerView2.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.HORIZONTAL,false));
 
         final Boolean[] c = {false};
         DatabaseReference connectedRef = FirebaseDatabase.getInstance().getReference(".info/connected");
@@ -129,13 +110,15 @@ public class Menu extends AppCompatActivity {
             }
         });
 
-        ImageView btn=findViewById(R.id.AddNC);
+        ImageView btn=view.findViewById(R.id.AddNC);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PopUpCategory(-1);
             }
         });
+
+        return view;
     }
     public void Refresh(){
         Category.ReadCategories(new Category.CategoriesStatus() {
@@ -153,7 +136,7 @@ public class Menu extends AppCompatActivity {
     }
 
     public void PopUpCategory(int categoryIndex){
-        alertDialog=new AlertDialog.Builder(this);
+        alertDialog=new AlertDialog.Builder(getActivity());
         view=getLayoutInflater().inflate(R.layout.alert_dialog_category,null);
         TextView DialogTitle=view.findViewById(R.id.dialog_title);
         EditText DialogCategoryName=view.findViewById(R.id.dialog_category_name);
@@ -200,7 +183,7 @@ public class Menu extends AppCompatActivity {
     }
 
     public void PopUpOption(int categoryIndex, int position, Drawable OptionImg, PopUpOptionC popUpOptionC){
-        alertDialog=new AlertDialog.Builder(this);
+        alertDialog=new AlertDialog.Builder(getActivity());
         view=getLayoutInflater().inflate(R.layout.alert_dialog_option,null);
 
         TextView DialogTitle=view.findViewById(R.id.dialog_title);
@@ -313,7 +296,7 @@ public class Menu extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 DialogIClear.setVisibility(View.INVISIBLE);
-                DialogOptionImage.setImageDrawable(getDrawable(R.drawable.bg));
+                DialogOptionImage.setImageDrawable(getActivity().getDrawable(R.drawable.bg));
                 DialogIImage.setVisibility(View.VISIBLE);
                 DialogIUpload.setVisibility(View.INVISIBLE);
                 Option.DeleteOptionImg(option.getImgName());
@@ -322,7 +305,7 @@ public class Menu extends AppCompatActivity {
         });
     }
 
-
+/*
     @Override
     protected void onActivityResult(int reqCode, int resultCode, Intent data) {
         super.onActivityResult(reqCode, resultCode, data);
@@ -340,14 +323,14 @@ public class Menu extends AppCompatActivity {
 
             } catch (FileNotFoundException e) {
                 e.printStackTrace();
-                Toast.makeText(Menu.this, "Something went wrong", Toast.LENGTH_LONG).show();
+                Toast.makeText(getActivity(), "Something went wrong", Toast.LENGTH_LONG).show();
             }
         }else {
-            Toast.makeText(Menu.this, "You haven't picked Image",Toast.LENGTH_LONG).show();
+            Toast.makeText(getActivity(), "You haven't picked Image",Toast.LENGTH_LONG).show();
         }
     }
 
-
+*/
 
 
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -511,7 +494,7 @@ public class Menu extends AppCompatActivity {
                     viewHolder0.getToolbar().getMenu().clear();
                     viewHolder0.getToolbar().inflateMenu(R.menu.toolbar_category);
 
-                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Menu.this));
+                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(getActivity()));
                     CustomAdapter adapterO = new CustomAdapter(1,position);
                     viewHolder0.getCategoryOptions().setAdapter(adapterO);
 
