@@ -35,7 +35,7 @@
             android:textColor="@color/primaryColor"
             android:textSize="18dp"
             android:textStyle="bold"
-            android:text="All gategories"/>
+            android:text="All categories"/>
         <ImageButton
             android:id="@+id/AddNC"
             android:layout_width="wrap_content"
