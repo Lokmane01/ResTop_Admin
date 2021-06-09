@@ -110,13 +110,13 @@ public class Menu extends Fragment {
             }
         });
 
-        ImageView btn=view.findViewById(R.id.AddNC);
+        /*ImageView btn=view.findViewById(R.id.AddNC);
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PopUpCategory(-1);
             }
-        });
+        });*/
 
         return view;
     }

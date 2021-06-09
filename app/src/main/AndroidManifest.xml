@@ -21,8 +21,6 @@
         <activity android:name=".PasswordEdit" />
         <activity android:name=".EmailEdit" />
         <activity android:name=".Notification" />
-        <activity android:name=".Qr_Generator" />
-        <activity android:name=".Menu" />
         <activity android:name=".Splashscreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

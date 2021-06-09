@@ -17,23 +17,30 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        Fragment fragment=new Menu();
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment,fragment).commit();
 
         BottomNavigationView nav=findViewById(R.id.bottom_nav);
         nav.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                Fragment fragment=new Menu();
+                boolean b=true;
                 switch (item.getItemId()){
                     case R.id.nav_menu:
-
-                        Fragment fragment= new SearchF
+                        fragment= new Menu();
                         break;
                     case R.id.nav_qr_generator:
+                        fragment= new Qr_Generator();
                         break;
                     case R.id.nav_reviews:
+                        b=false;
                         break;
                     case R.id.nav_setting:
+                        b=false;
                         break;
                 }
+                if(b)getSupportFragmentManager().beginTransaction().replace(R.id.fragment,fragment).commit();
                 return true;
             }
         });

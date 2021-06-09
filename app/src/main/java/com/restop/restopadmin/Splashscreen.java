@@ -19,7 +19,7 @@ public class Splashscreen extends AppCompatActivity {
             @Override
             public void run() {
                 if (!(FirebaseAuth.getInstance().getCurrentUser() == null)) {
-                    startActivity(new Intent(Splashscreen.this, Menu.class));
+                    startActivity(new Intent(Splashscreen.this, MainActivity.class));
                     finish();
                 } else {
                     startActivity(new Intent(Splashscreen.this,Login.class));

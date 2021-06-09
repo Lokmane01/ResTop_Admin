@@ -1,7 +1,7 @@
 package com.restop.restopadmin;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +21,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.database.DataSnapshot;
@@ -36,7 +35,7 @@ import com.google.zxing.common.BitMatrix;
 
 import java.util.ArrayList;
 
-public class Qr_Generator extends AppCompatActivity {
+public class Qr_Generator extends Fragment {
     ArrayList<Qr.qrCategory> AllCategories;
     CustomAdapter adapter;
     RecyclerView recyclerView;
@@ -51,49 +50,29 @@ public class Qr_Generator extends AppCompatActivity {
     RadioGroup RGroup;
     com.google.android.material.radiobutton.MaterialRadioButton PWP;
     com.google.android.material.radiobutton.MaterialRadioButton EP;
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_qr_generator);
+        View view=inflater.inflate(R.layout.activity_qr_generator,container,false);
 
-        BottomNavigationView nav=findViewById(R.id.bottom_nav);
-        nav.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-                switch (item.getItemId()){
-                    case R.id.nav_menu:
-                        startActivity(new Intent(Qr_Generator.this,Menu.class));
-                        finish();
-                        break;
-                    case R.id.nav_reviews:
-                        startActivity(new Intent(Qr_Generator.this,Reviews.class));
-                        finish();
-                        break;
-                    case R.id.nav_setting:
-                        startActivity(new Intent(Qr_Generator.this,Settings.class));
-                        finish();
-                        break;
-                }
-                return true;
-            }
-        });
 
-        progressBar=findViewById(R.id.progressBar);
-        QrMenuL=findViewById(R.id.QrMenuL);
-        VMenu=findViewById(R.id.VMenu);
-        VQR=findViewById(R.id.VQR);
+        progressBar=view.findViewById(R.id.progressBar);
+        QrMenuL=view.findViewById(R.id.QrMenuL);
+        VMenu=view.findViewById(R.id.VMenu);
+        VQR=view.findViewById(R.id.VQR);
 
-        Qrstatus=findViewById(R.id.QR_status);
+        Qrstatus=view.findViewById(R.id.QR_status);
 
-        recyclerView = findViewById(R.id.QRMenu);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView = view.findViewById(R.id.QRMenu);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
-        Total=findViewById(R.id.total);
-        RGroup=findViewById(R.id.RGroup);
-        PWP=findViewById(R.id.PWP);
-        EP=findViewById(R.id.EP);
+        Total=view.findViewById(R.id.total);
+        RGroup=view.findViewById(R.id.RGroup);
+        PWP=view.findViewById(R.id.PWP);
+        EP=view.findViewById(R.id.EP);
 
-        Button QRbtn=findViewById(R.id.QR_btn);
+        Button QRbtn=view.findViewById(R.id.QR_btn);
         QRbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -119,7 +98,7 @@ public class Qr_Generator extends AppCompatActivity {
                                 Total.setText("Total: 0 Dzd");
 
                                 if (id.equals("")) id = "0";
-                                ImageView img = findViewById(R.id.QR_img);
+                                ImageView img = view.findViewById(R.id.QR_img);
                                 try {
                                     img.setImageBitmap(encodeAsBitmap(id));
                                 } catch (WriterException e) {
@@ -146,7 +125,7 @@ public class Qr_Generator extends AppCompatActivity {
                 }
             }
         });
-        Button GNQR=findViewById(R.id.GNQR);
+        Button GNQR=view.findViewById(R.id.GNQR);
         GNQR.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -175,6 +154,8 @@ public class Qr_Generator extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
+
+        return view;
     }
 
     public int r(){
@@ -357,16 +338,16 @@ public class Qr_Generator extends AppCompatActivity {
 
                             if(viewHolder0.getCategoryOptions().getVisibility()==View.GONE){
                                 viewHolder0.getCategoryOptions().setVisibility(View.VISIBLE);
-                                viewHolder0.getCategoryShowOptions().setImageDrawable(getDrawable(R.drawable.ic_baseline_keyboard_arrow_up));
+                                viewHolder0.getCategoryShowOptions().setImageDrawable(getActivity().getDrawable(R.drawable.ic_baseline_keyboard_arrow_up));
                             }
                             else{
                                 viewHolder0.getCategoryOptions().setVisibility(View.GONE);
-                                viewHolder0.getCategoryShowOptions().setImageDrawable(getDrawable(R.drawable.ic_baseline_keyboard_arrow_down));
+                                viewHolder0.getCategoryShowOptions().setImageDrawable(getActivity().getDrawable(R.drawable.ic_baseline_keyboard_arrow_down));
                             }
                         }
                     });
 
-                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(Qr_Generator.this));
+                    viewHolder0.getCategoryOptions().setLayoutManager(new LinearLayoutManager(getActivity()));
                     CustomAdapter adapterO = new CustomAdapter(1,position);
                     viewHolder0.getCategoryOptions().setAdapter(adapterO);
                     break;

@@ -19,28 +19,7 @@
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="360dp"/>
 
-    <LinearLayout
-        android:id="@+id/VTitle"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:gravity="center_vertical"
-        android:background="@drawable/bg"
-        android:outlineProvider="paddedBounds"
-        android:stateListAnimator="@null"
-        android:hardwareAccelerated="true"
-        android:elevation="80dp">
-        <ImageView
-            android:id="@+id/AddNC"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_margin="16dp"
-            android:src="@drawable/logo_"/>
-        <TextView
-            android:text="ResTop"
-            style="@style/Title"/>
-    </LinearLayout>
+
 
 
 
@@ -181,12 +160,5 @@
     </LinearLayout>
 
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_nav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/nav"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
